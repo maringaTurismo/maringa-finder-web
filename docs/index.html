@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="application-name" content="Maringá Finder Web"><meta name="application-version" content="0.1.0">
+<meta name="application-name" content="Maringá Finder Web"><meta name="application-version" content="0.2.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://www.avpdocumentacao.com.br https://avpdocumentacao.com.br; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://www.avpdocumentacao.com.br https://avpdocumentacao.com.br; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Comparativo de cotações | Maringá Finder</title>
 <link rel="stylesheet" href="comparativo.css">
 <script src="documentacao.js" defer></script>
@@ -12,7 +12,10 @@
 <script src="duracao.js" defer></script>
 <script src="catalogo.js" defer></script>
 <script src="marcas.js" defer></script>
+<script src="sabre-ocr.js" defer></script>
+<script src="sabre-parser.js" defer></script>
 <script src="comparativo.js" defer></script>
+<script src="sabre-importacao.js" defer></script>
 </head>
 <body class="modo-manual"><main>
 <header><div id="marcas-previa" class="marcas" hidden></div><strong>Maringá Finder</strong><h1>Comparativo de cotações</h1></header><noscript><p>Ative o JavaScript do navegador para preencher e gerar o comparativo.</p></noscript>
@@ -22,6 +25,24 @@
 <label>Cliente (opcional)<select id="cliente"><option value="">Sem cliente — somente Maringá</option></select></label>
 <p id="status-cliente" role="status">Carregando logo da Maringá…</p>
 </fieldset>
+<details id="importacao-sabre" class="importacao-sabre">
+<summary>Preencher por imagem do Sabre <span class="sabre-selo">Leitura local</span></summary>
+<p>Uma imagem por opção. Selecione o print completo do decoder, confira o ano e revise os dados antes de preencher.</p>
+<div id="sabre-colar" class="sabre-colar" tabindex="0" role="group" aria-label="Colar imagem do Sabre">
+<strong>Clique aqui e cole a imagem com Ctrl+V</strong><span>ou selecione um arquivo PNG, JPEG ou WebP de até 10 MB.</span>
+<label>Imagem do decoder Sabre<input id="sabre-imagem" type="file" accept="image/png,image/jpeg,image/webp"></label>
+</div>
+<p class="sabre-privacidade">A imagem é lida neste navegador. Não é enviada para serviços de inteligência artificial nem armazenada pelo comparativo.</p>
+<div class="sabre-controles"><label><span>Ano do primeiro trecho <span aria-hidden="true">*</span></span><input id="sabre-ano" type="number" min="2000" max="2100" step="1" inputmode="numeric" placeholder="Ex. 2027" aria-describedby="sabre-ajuda-ano"></label>
+<label>Fonte da cotação<input id="sabre-fonte" value="Sabre" maxlength="80"></label></div>
+<p id="sabre-ajuda-ano" class="ajuda-duracao">O decoder pode mostrar somente dia e mês. Informe o ano da viagem; o prazo da tarifa não é a data do voo.</p>
+<div class="actions"><button id="sabre-cancelar" type="button" hidden>Cancelar leitura</button><button id="sabre-limpar" type="button" hidden>Remover imagem</button></div>
+<progress id="sabre-progresso" max="100" value="0" hidden aria-label="Progresso da leitura"></progress>
+<p id="sabre-status" role="status" aria-live="polite"></p><p id="sabre-erro" role="alert"></p>
+<div id="sabre-revisao" hidden><details><summary>Conferir imagem original</summary><img id="sabre-previa-imagem" alt="Print selecionado do decoder Sabre"></details><div id="sabre-resumo"></div><ul id="sabre-avisos"></ul>
+<label id="sabre-substituir-label" class="sabre-confirmacao" hidden><input id="sabre-substituir" type="checkbox">Substituir os campos da opção em edição pelos dados desta imagem. As opções já adicionadas serão preservadas.</label>
+<div class="actions"><button id="sabre-aplicar" type="button">Preencher campos desta opção</button></div></div>
+</details>
 <section aria-labelledby="titulo-opcoes"><h2 id="titulo-opcoes">Opções adicionadas</h2>
 <p id="ajuda-opcoes">Adicione até três alternativas. Cada opção mantém seus próprios voos e valores.</p>
 <div id="opcoes-salvas"></div></section>

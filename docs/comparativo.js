@@ -441,6 +441,32 @@ function iniciar() {
   }catch(e){erro.textContent=e.message;}
 }
 iniciar();
+// Entrada opcional do OCR: altera somente o formulário, sem salvar opções ou gerar PDF.
+window.ComparativoSabre = {
+  temDados: rascunhoManualTemDados,
+  preencher(dados, fonte) {
+    if (!dados?.anoConfirmado || !dados.trechos?.length || dados.trechos.length > 20)
+      throw Error('Confira a imagem e informe o ano da viagem antes de preencher.');
+    if (emEdicao===null && opcoes.length>=3) throw Error('Já existem três opções. Abra uma delas em Editar ou exclua uma opção antes de importar.');
+    const trechos=dados.trechos.map(t=>{
+      const copia={};for(const k of [...campos.map(c=>c[0]),'dataChegada','dataChegadaManual','classeDetalhe'])copia[k]=t[k]??'';
+      const calculada=DuracaoFinder.calcular({...copia,origem:CatalogoFinder.codigoAeroporto(copia.origemNome),destino:CatalogoFinder.codigoAeroporto(copia.destinoNome)});
+      copia.duracaoManual=Boolean(copia.duracao&&calculada!==copia.duracao);return copia;
+    });
+    carregarRascunho({trechos,titulo:dados.titulo,fontes:[String(fonte||'Sabre').trim().slice(0,80)]},emEdicao);
+    const row=fontes.firstElementChild,v=dados.valores;
+    if(dados.valoresValidos){row.querySelector('[name="valor"]').value=v.tarifa.toFixed(2).replace('.',',');row.querySelector('[name="taxas"]').value=v.taxas.toFixed(2).replace('.',',');}
+    row.querySelector('[name="cambio"]').value=v.cambio?String(v.cambio).replace('.',','):'';
+    cambioManualPadrao=row.querySelector('[name="cambio"]').value;
+    alterado=true;documentoExportado=null;erro.textContent='';atualizarUSD();
+    marcarInvalido($('#beneficios-editor [aria-label="Reembolso"]'));
+    for(const input of $('#itinerario').querySelectorAll('input[required]'))if(!campoValido(input))marcarInvalido(input);
+    if(!dados.valoresValidos)marcarInvalido(row.querySelector('[name="valor"]'));
+    if(!nacional(trechos)&&!v.cambio)marcarInvalido(row.querySelector('[name="cambio"]'));
+    $('#status-opcao').textContent='Dados da imagem preenchidos. Revise todos os campos e confirme reembolso, bagagens e companhia operadora antes de gerar o comparativo.';
+    $('#rascunho').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+};
 
 // Renderização em canvas: conserva tabelas com colunas medidas pelo conteúdo,
 // acrescentando cada alternativa e os blocos comuns em uma única imagem.
