@@ -1,6 +1,6 @@
 # Maringá Finder Web
 
-Comparativo manual de cotações aéreas para consultores da Maringá Turismo. Versão **0.1.0**, adaptada do Comparativo Manual da extensão **2.0.16**.
+Comparativo manual de cotações aéreas para consultores da Maringá Turismo. Versão **0.2.0**, adaptada do Comparativo Manual da extensão **2.0.16**, com preenchimento opcional por imagem do decoder Sabre.
 
 A aplicação está publicada no GitHub Pages: **[Abrir Maringá Finder Web](https://maringaturismo.github.io/maringa-finder-web/)**.
 
@@ -45,6 +45,16 @@ Não há build de produção: basta servir o conteúdo de `docs/`, mantendo os n
 
 ## Uso e consultas externas
 
+### Preencher com print do decoder Sabre
+
+Abra **Preencher por imagem do Sabre**, selecione um PNG/JPEG/WebP ou clique na área indicada e cole com Ctrl+V. Informe o ano do primeiro trecho, confira a tabela reconhecida e clique em **Preencher campos desta opção**. A imagem preenche somente o formulário atual; use as opções normais de adicionar, editar ou visualizar para continuar. A substituição de um rascunho existente exige confirmação.
+
+São lidos os trechos, datas e horários locais, companhia comercial, voo, cabine/letra da classe, aeronave, duração, escalas, tarifa equivalente em BRL, taxas e câmbio. O USD total continua calculado sobre tarifa mais taxas. O prazo da tarifa não é interpretado como data do voo. Companhia operadora, família tarifária, reembolso e bagagens ficam para confirmação do consultor quando ausentes. Reembolso continua obrigatório e sem valor padrão.
+
+O reconhecimento roda no navegador, sem API paga, upload de imagem ou banco. O motor e o modelo são carregados do próprio site apenas ao selecionar/colar uma imagem. Os modelos deste piloto são os prints tabulares do decoder Sabre, com treze colunas, conforme os exemplos validados. OCR pode errar caracteres: o consultor deve revisar os dados antes de enviar a cotação. Se a tabela estiver cortada ou ilegível, o preenchimento manual continua disponível.
+
+Arquitetura e dependências em [OCR-SABRE.md](OCR-SABRE.md).
+
 Consulte [MANUAL.md](MANUAL.md) para o preenchimento e a exportação.
 
 A consulta AVP ocorre somente após Pesquisar documentação ou Adicionar país. A leitura automática depende da disponibilidade da fonte e da permissão CORS que ela conceder ao site. A extensão possui permissões diferentes de uma página web; a hospedagem estática não elimina essa restrição.
@@ -86,4 +96,4 @@ Catálogos e atribuições em [DADOS-CATALOGO.md](DADOS-CATALOGO.md). Validaçõ
 2. Definir acesso corporativo e autenticação com o TI.
 3. Planejar separadamente a entrada dos dados do Lemontech, por extensão auxiliar ou integração autorizada. O site não lê outras abas.
 
-Leitura de imagens/OCR não faz parte desta versão.
+A leitura de outros layouts e documentos pode ser adicionada posteriormente; este piloto atende à tabela do decoder Sabre.

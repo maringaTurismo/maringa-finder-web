@@ -42,6 +42,8 @@ Uma atualização em `docs/` passa a fazer parte do site após o deployment corr
 
 ## Limites funcionais da hospedagem estática
 
+A versão 0.2.0 acrescenta OCR local do decoder Sabre, sem serviço de API. Os arquivos em `docs/vendor/ocr/` são obrigatórios e devem ser publicados com os scripts e modelo de dados. Confira `OCR-SABRE.md` para limites, funcionamento e reprodução das dependências. Nenhuma imagem de exemplo dos consultores é publicada.
+
 - Não executa uma API própria nem autenticação de servidor.
 - A pesquisa AVP depende de permissão de leitura entre origens; há edição manual e importação local quando a consulta não funcionar.
 - Copiar imagem requer HTTPS e suporte/permissão do navegador.
