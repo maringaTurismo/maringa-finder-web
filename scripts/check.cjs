@@ -11,7 +11,7 @@ for (const filename of fs.readdirSync(path.join(root,'docs')).filter(n=>n.endsWi
 const html = fs.readFileSync(path.join(root,'docs/index.html'),'utf8');
 for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   if (/^(?:https?:|data:)/.test(match[1])) continue;
-  if (!fs.existsSync(path.join(root,'docs',match[1]))) throw Error('Arquivo ausente: '+match[1]);
+  if (!fs.existsSync(path.join(root,'docs',match[1].split(/[?#]/)[0]))) throw Error('Arquivo ausente: '+match[1]);
 }
 console.log('Scripts válidos, arquivos presentes e execução independente da extensão.');
 const crypto=require('node:crypto'),vendor=path.join(root,'docs/vendor/ocr');
