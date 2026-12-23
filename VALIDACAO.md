@@ -1,10 +1,10 @@
-# Validação da versão web 0.1.0
+# Validação da versão web 0.2.0
 
 Referência funcional: Comparativo Manual da extensão 2.0.16, commit `b1753317a8cd46a8adee3aa47efc914bd87ab444`.
 
 ## Testes automatizados
 
-19 testes aprovados com Node.js e linkedom, cobrindo:
+29 testes aprovados com Node.js e linkedom, cobrindo os 19 cenários anteriores e 10 cenários do decoder/importação:
 
 - Sugestões de aeroportos e companhias, classes e detalhe editável.
 - Duração, datas de chegada, fusos, horário de verão, linha internacional de data e edição manual.
@@ -16,6 +16,11 @@ Referência funcional: Comparativo Manual da extensão 2.0.16, commit `b1753317a
 - Falha de consulta AVP, importação de HTML, identificação do país, preservação de edições e concorrência entre consulta e importação.
 - Países agrupados, trânsito, exclusão e observações em viagens nacionais.
 - Mensagem para navegador sem suporte à cópia de imagem.
+- Leitura de datas sem inferir o ano pelo prazo da tarifa, chegada em outro mês/ano e ano bissexto.
+- Separação de tarifa, taxas, total e câmbio; valores divergentes ou incompletos ficam para preenchimento manual.
+- Siglas/nomes de aeroportos e companhias, cabine/letra da reserva, dados ambíguos e somente ida.
+- Importação afeta só o rascunho e preserva cliente, observações e opções; mantém salvar edição e reembolso obrigatório.
+- Falta de câmbio reconhecido não herda silenciosamente uma taxa da opção anterior.
 
 Verificação adicional de sintaxe e caminhos dos arquivos com `npm run check`.
 
@@ -32,7 +37,24 @@ Verificação em Chromium headless, idioma pt-BR e fuso America/Sao_Paulo, com d
 - PDF gerado e cópia real de PNG para a área de transferência, com leitura de confirmação.
 - Recarregamento inicia uma cotação vazia, sem recuperar dados de armazenamento.
 
-No mesmo cenário de preenchimento, a tela inicial e o PNG exportado foram idênticos aos da extensão 2.0.16, byte a byte. As opções salvas também foram comparadas e coincidiram. As duas páginas do PDF coincidiram em texto e pixels renderizados.
+Na versão 0.1.0, no mesmo cenário de preenchimento, a tela inicial e o PNG exportado foram idênticos aos da extensão 2.0.16, byte a byte. As opções salvas também foram comparadas e coincidiram. As duas páginas do PDF coincidiram em texto e pixels renderizados. A versão 0.2.0 acrescenta a entrada opcional por imagem ao editor e mantém o processo existente de geração de PDF/PNG.
+
+## OCR real e fluxo completo — 0.2.0
+
+Em Chromium, com os dois prints do decoder fornecidos pelo usuário, foram validados:
+
+- Imagem de quatro trechos American Airlines por seleção de arquivo e imagem de dois trechos Delta por Ctrl+V real, com PNG na área de transferência.
+- Aeroportos GRU/MIA/RDU/JFK, números de voo, datas/horários, classes I/R/Z, cabines, durações, aeronaves (incluindo 339 selecionado em azul) e escalas.
+- Chegada em fevereiro/março, ano obrigatório e indicação +1 dia no formulário.
+- Tarifas, taxas e câmbio reconhecidos e aplicados, com total calculado pelo comparativo.
+- Rascunho existente preservado até a confirmação explícita; duas opções independentes e cliente Banco Safra mantido.
+- Reembolso vazio bloqueia a geração até a seleção manual. Companhia operadora permanece vazia quando ausente.
+- Cópia PNG real, confirmação do MIME image/png, geração de PDF e edição posterior.
+- Conferência em tela de 390 px e remoção da imagem sem apagar opções.
+- Cancelamento seguido de nova leitura, recusa de SVG/arquivo acima de 10 MB e preservação do formulário após falhas.
+- Nenhum arquivo de OCR é solicitado antes de selecionar/colar imagem. Durante os testes, todas as requisições foram GET para o servidor local; nenhuma imagem ou texto foi enviado a API externa.
+
+As imagens fornecidas e as saídas desses testes ficam fora do repositório público. O desempenho e a precisão podem variar com nitidez, recorte, zoom e mudanças no layout do decoder; a revisão pelo consultor permanece necessária.
 
 ## Publicação em 23/12/2026
 

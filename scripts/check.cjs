@@ -14,3 +14,12 @@ for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   if (!fs.existsSync(path.join(root,'docs',match[1]))) throw Error('Arquivo ausente: '+match[1]);
 }
 console.log('Scripts válidos, arquivos presentes e execução independente da extensão.');
+const crypto=require('node:crypto'),vendor=path.join(root,'docs/vendor/ocr');
+const manifest=JSON.parse(fs.readFileSync(path.join(vendor,'manifest.json'),'utf8'));
+for(const [nome,esperado] of Object.entries(manifest)){
+  const dados=fs.readFileSync(path.join(vendor,nome));
+  if(dados.length!==esperado.bytes||crypto.createHash('sha256').update(dados).digest('hex')!==esperado.sha256)throw Error('Arquivo OCR divergente: '+nome);
+}
+for(const nome of ['tesseract.min.js','worker.min.js','lang/eng.traineddata.gz',...['lstm','simd-lstm','relaxedsimd-lstm'].map(t=>'core/tesseract-core-'+t+'.wasm.js')])
+  if(!manifest[nome])throw Error('Distribuição OCR incompleta: '+nome);
+console.log('Distribuições OCR conferidas com o manifesto de arquivos.');

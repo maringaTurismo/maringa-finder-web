@@ -15,6 +15,18 @@
 
 Campos ausentes ou inválidos ficam com borda vermelha e mensagem. Não existe valor padrão para reembolso.
 
+## Preencher com imagem do decoder Sabre
+
+1. Abra **Preencher por imagem do Sabre**, abaixo da seleção de cliente.
+2. Selecione o print ou clique na área de colagem e pressione Ctrl+V. Use a tabela completa, com cabeçalho e valores legíveis.
+3. Informe o **ano do primeiro trecho**. O prazo da tarifa não representa a data da viagem.
+4. Confira os trechos e valores reconhecidos. O print original pode ser aberto na própria revisão.
+5. Clique em **Preencher campos desta opção**. Se o formulário já tiver dados, marque a confirmação de substituição. As opções adicionadas e o cliente continuam preservados.
+6. Revise os campos preenchidos e complete operadora, família tarifária, bagagens e **reembolso obrigatório**. Essas condições não são inferidas de informações ausentes na imagem.
+7. Use Adicionar opção, Salvar alterações ou Visualizar Comparativo como no preenchimento manual. Para outra alternativa, importe outra imagem.
+
+Cancelar leitura ou Remover imagem não apaga os dados do formulário. Se a leitura falhar ou deixar lacunas, preencha normalmente. A imagem e o reconhecimento ficam apenas na memória da aba. Na primeira leitura o motor/modelo é carregado do próprio site; não há cobrança de API por consulta.
+
 ## Opções e edição
 
 - Adicionar opção salva a alternativa e limpa seus campos, mantendo cliente, informações de viagem e o câmbio como padrão para o próximo preenchimento.
