@@ -34,8 +34,23 @@ Verificação em Chromium headless, idioma pt-BR e fuso America/Sao_Paulo, com d
 
 No mesmo cenário de preenchimento, a tela inicial e o PNG exportado foram idênticos aos da extensão 2.0.16, byte a byte. As opções salvas também foram comparadas e coincidiram. As duas páginas do PDF coincidiram em texto e pixels renderizados.
 
+## Publicação em 23/12/2026
+
+Repositório tornado público e GitHub Pages habilitado com autorização do responsável. Deployment [51399579378](https://github.com/reLeonardi/maringa-finder-web/actions/runs/51399579378) concluído com sucesso, servindo `main` → `/docs`, com HTTPS obrigatório.
+
+No endereço https://releonardi.github.io/maringa-finder-web/ foi conferido:
+
+- Carregamento direto do formulário e dos logos Maringá e Banco Safra.
+- Preenchimento fictício GRU–MIA, normalização de aeroportos e companhia, duração de 8h 30m com fusos e indicação de chegada +1 dia.
+- Tarifa de R$ 1.000,00 + R$ 100,00 em taxas = R$ 1.100,00; câmbio manual 5,78; total de US$ 190,31.
+- Visualização direta, regras da opção e avisos finais.
+- Cópia de imagem concluída com a confirmação “Imagem copiada. Cole com Ctrl+V.”.
+- Recarregar limpou o teste e restaurou o formulário vazio.
+
+A impressão/PDF mantém a validação local descrita acima. A consulta AVP real não foi validada na origem publicada nesta etapa.
+
 ## Limites da validação
 
-A consulta AVP foi simulada nos testes reprodutíveis. Disponibilidade e permissão CORS devem ser conferidas na origem de hospedagem definitiva. O teste local não comprova acesso corporativo, autenticação, publicação no Pages ou compatibilidade com todos os navegadores.
+A consulta AVP foi simulada nos testes reprodutíveis. Disponibilidade e permissão CORS devem ser conferidas na origem de hospedagem definitiva. O teste local não comprova acesso corporativo, autenticação ou compatibilidade com todos os navegadores. A publicação no Pages foi verificada separadamente, como descrito acima.
 
 Nenhuma sessão real do Lemontech nem cotação de cliente foi usada. A extensão de referência não foi alterada. PDFs, imagens e páginas de teste com dados fictícios ficam fora dos arquivos publicados.

@@ -2,7 +2,9 @@
 
 Comparativo manual de cotações aéreas para consultores da Maringá Turismo. Versão **0.1.0**, adaptada do Comparativo Manual da extensão **2.0.16**.
 
-A aplicação está implementada em `docs/`, pronta para servir como site estático. A publicação no GitHub Pages ainda não está habilitada. O repositório continua privado; o site não possui login nesta etapa.
+A aplicação está publicada no GitHub Pages: **[Abrir Maringá Finder Web](https://releonardi.github.io/maringa-finder-web/)**.
+
+O repositório e o site são públicos, conforme autorização do responsável em 23/12/2026. O site não possui login nesta etapa e pode ser usado pelo navegador, sem instalação. Os arquivos servidos estão em `docs/`.
 
 ## O que foi preservado
 
@@ -55,9 +57,9 @@ O câmbio é manual nesta versão, como no manual da extensão; a conversão de 
 - Não há banco, gravação em armazenamento do navegador, analytics ou envio de cotações para o GitHub.
 - PDFs e imagens são gerados no navegador. A cópia de imagem exige contexto seguro (HTTPS ou servidor local) e permissão do navegador.
 - A consulta AVP envia apenas a solicitação da página do país, sem cookies de autenticação. Como em qualquer acesso à internet, o fornecedor recebe os dados técnicos da requisição.
-- Login e controle corporativo de acesso são etapas futuras. Um repositório privado não garante que o site publicado pelo Pages seja privado.
+- Login e controle corporativo de acesso são etapas futuras. O site e seus arquivos são públicos; as cotações preenchidas não são publicadas nem gravadas pelo aplicativo.
 
-Veja [PUBLICACAO.md](PUBLICACAO.md) antes de habilitar a hospedagem. Nenhuma publicação, mudança de visibilidade ou acesso corporativo foi realizada nesta entrega.
+Configuração de publicação e limites da hospedagem em [PUBLICACAO.md](PUBLICACAO.md).
 
 ## Estrutura
 
@@ -78,9 +80,8 @@ Catálogos e atribuições em [DADOS-CATALOGO.md](DADOS-CATALOGO.md). Validaçõ
 
 ## Próximas etapas
 
-1. Confirmar a forma de publicação e o público autorizado.
-2. Validar o piloto com os consultores.
-3. Definir acesso corporativo e autenticação com o TI.
-4. Planejar separadamente a entrada dos dados do Lemontech, por extensão auxiliar ou integração autorizada. O site não lê outras abas.
+1. Validar o piloto com os consultores.
+2. Definir acesso corporativo e autenticação com o TI.
+3. Planejar separadamente a entrada dos dados do Lemontech, por extensão auxiliar ou integração autorizada. O site não lê outras abas.
 
 Leitura de imagens/OCR não faz parte desta versão.

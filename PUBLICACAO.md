@@ -2,13 +2,19 @@
 
 O conteúdo de `docs/` está pronto para hospedagem estática. A aplicação não precisa de servidor de aplicação, variáveis secretas ou banco.
 
-## Situação desta entrega
+## Situação da publicação
 
-O repositório permanece privado e a publicação não foi habilitada. O teste local não representa um endereço público de produção.
+Publicado em 23/12/2026, após autorização do responsável para tornar o repositório público e habilitar o Pages.
 
-## Antes de publicar
+- Site: https://releonardi.github.io/maringa-finder-web/
+- Repositório público: https://github.com/reLeonardi/maringa-finder-web
+- Fonte: branch `main`, pasta `/docs`, com HTTPS obrigatório.
+- Aplicação estática, sem login nesta etapa. O código e os logos são públicos. Cotações preenchidas permanecem na memória da aba e não são enviadas ao GitHub pelo aplicativo.
+- A extensão continua independente e não foi alterada para esta publicação.
 
-Definir com o responsável pelo projeto o público do piloto. Um site Pages comum pode ficar acessível publicamente mesmo quando o repositório é privado. Não há login no Finder Web nesta versão.
+## Acesso e decisões futuras
+
+O acesso público foi autorizado para este piloto. Para restringir o uso futuramente, definir autenticação e hospedagem compatível com o TI; não basta ocultar a URL.
 
 O GitHub Free disponibiliza Pages em repositórios públicos; publicação a partir de um repositório privado exige plano compatível. Não mudar a visibilidade do repositório para contornar essa condição sem autorização do responsável.
 
@@ -18,7 +24,7 @@ Conferir também os termos e limites do Pages para a finalidade corporativa esco
 - https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 - https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 
-## Configuração, após autorização e disponibilidade no plano
+## Configuração aplicada
 
 1. Abrir Settings → Pages no repositório `reLeonardi/maringa-finder-web`.
 2. Em Build and deployment, escolher Deploy from a branch.
