@@ -253,7 +253,9 @@ test('web inicia diretamente, sem APIs da extensão nem consultas no carregament
   assert.equal(a.run('typeof chrome'),'undefined');assert.equal(a.sandbox.CambioFinder.consultar,undefined);
   assert.equal(a.document.querySelector('#controles-cambio'),null);assert.equal(a.document.querySelector('#selecao'),null);
   assert.deepEqual(a.acessos.avp,[]);assert.equal(a.run('opcoes.length'),0);
-  assert(a.document.querySelector('meta[http-equiv="Content-Security-Policy"]').getAttribute('content').includes("connect-src https://www.avpdocumentacao.com.br"));
+  const csp=a.document.querySelector('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+  assert(csp.includes("connect-src 'self' https://www.avpdocumentacao.com.br"));
+  assert(csp.includes("worker-src 'self'"));assert(!csp.includes("'unsafe-eval'"));
   assert(a.document.querySelector('#copiar-imagem'));assert(a.document.querySelector('#imprimir'));
 });
 test('AVP indisponível: preserva campos, permite HTML local e valida o país antes de substituir',async()=>{
@@ -301,4 +303,26 @@ test('cópia indisponível informa requisito de navegador seguro sem afetar PDF'
   const a=await comparativoManual();a.sandbox.window.isSecureContext=false;a.sandbox.navigator.clipboard=undefined;
   a.document.querySelector('#copiar-imagem').click();await esperar();assert(a.document.querySelector('#status-imagem').textContent.includes('HTTPS'));assert.equal(a.document.querySelector('#copiar-imagem').disabled,false);
   let imprimiu=false;a.sandbox.window.print=()=>{imprimiu=true;};a.document.querySelector('#imprimir').click();assert(imprimiu);
+});
+
+test('importação Sabre preenche somente o rascunho, preserva cliente/opções e exige reembolso',async()=>{
+ const a=await comparativoManual();
+ preencherTrecho(a,{origemNome:'GRU',destinoNome:'SDU',dataFormatada:'2027-02-01',escalas:'0'});
+ a.document.querySelector('[aria-label="Reembolso"]').value='false';a.document.querySelector('[name="fonte"]').value='Fonte anterior';a.document.querySelector('[name="valor"]').value='900,00';
+ a.run('salvarOpcao()');const antes=a.run('JSON.stringify(opcoes)');a.document.querySelector('#cliente').value='safra';a.document.querySelector('#observacoes').value='Observação preservada';
+ a.sandbox.imagem={anoConfirmado:true,titulo:'Voos do Sabre',trechos:[{origemNome:'GRU - São Paulo',destinoNome:'MIA - Miami',dataFormatada:'2027-02-22',dataChegada:'2027-02-23',dataChegadaManual:true,companhia:'AA - American Airlines',companhiaOperadora:'',voo:'123',aeronave:'77W',classe:'Executiva',classeDetalhe:'Classe I',saida:'23:15',chegada:'05:50',duracao:'8h 35m',escalas:'0'}],valoresValidos:true,valores:{tarifa:1000,taxas:100,total:1100,cambio:5}};
+ a.run('window.ComparativoSabre.preencher(imagem,"Sabre")');
+ assert.equal(a.run('JSON.stringify(opcoes)'),antes);assert.equal(a.document.querySelector('#cliente').value,'safra');assert.equal(a.document.querySelector('#observacoes').value,'Observação preservada');
+ assert.equal(a.document.querySelector('[name="valor"]').value,'1000,00');assert.equal(a.document.querySelector('[name="taxas"]').value,'100,00');assert.equal(a.document.querySelector('[name="cambio"]').value,'5');
+ assert.equal(a.document.querySelector('[data-campo="companhiaOperadora"]').value,'');assert.equal(a.document.querySelector('[data-campo="classeDetalhe"]').value,'Classe I');assert.equal(a.document.querySelector('[data-campo="duracao"]').value,'8h 35m');
+ assert.equal(a.document.querySelector('[aria-label="Reembolso"]').value,'');assert.throws(()=>a.run('salvarOpcao()'),/Reembolsável/);
+ a.document.querySelector('[aria-label="Reembolso"]').value='false';a.run('salvarOpcao()');assert.equal(a.run('opcoes.length'),2);assert.equal(a.run('opcoes[1].valores[0].valor'),1100);assert.equal(a.run('opcoes[1].beneficios[0].incluida'),false);
+ a.run('carregarRascunho(opcoes[1],1);window.ComparativoSabre.preencher(imagem,"Outra fonte")');assert.equal(a.run('emEdicao'),1);assert.equal(a.document.querySelector('#salvar-edicao').hidden,false);assert.equal(a.run('opcoes[1].valores[0].fonte'),'Sabre');
+ a.document.querySelector('[aria-label="Reembolso"]').value='true';a.run('salvarOpcao()');assert.equal(a.run('opcoes.length'),2);assert.equal(a.run('opcoes[1].valores[0].fonte'),'Outra fonte');
+});
+test('importação incompleta não herda câmbio antigo nem trata taxas não lidas como zero',async()=>{
+ const a=await comparativoManual();a.run('cambioManualPadrao="9,99"');
+ a.sandbox.imagem={anoConfirmado:true,titulo:'Revisar',trechos:[{origemNome:'GRU',destinoNome:'JFK',dataFormatada:'2027-02-22',escalas:'0'}],valoresValidos:false,valores:{tarifa:1000,taxas:null,total:1100,cambio:null}};
+ a.run('window.ComparativoSabre.preencher(imagem,"Sabre")');assert.equal(a.document.querySelector('[name="valor"]').value,'');assert.equal(a.document.querySelector('[name="cambio"]').value,'');assert.equal(a.document.querySelector('[name="valor"]').getAttribute('aria-invalid'),'true');
+ a.document.querySelector('[aria-label="Reembolso"]').value='false';assert.throws(()=>a.run('salvarOpcao()'),/tarifa/);
 });
