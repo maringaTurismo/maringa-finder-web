@@ -2,9 +2,11 @@
 
 Comparativo manual de cotações aéreas para consultores da Maringá Turismo. Versão **0.1.0**, adaptada do Comparativo Manual da extensão **2.0.16**.
 
-A aplicação está publicada no GitHub Pages: **[Abrir Maringá Finder Web](https://releonardi.github.io/maringa-finder-web/)**.
+A aplicação está publicada no GitHub Pages: **[Abrir Maringá Finder Web](https://maringaturismo.github.io/maringa-finder-web/)**.
 
 O repositório e o site são públicos, conforme autorização do responsável em 23/12/2026. O site não possui login nesta etapa e pode ser usado pelo navegador, sem instalação. Os arquivos servidos estão em `docs/`.
+
+Esta é a publicação na conta **maringaTurismo**, copiada com seu histórico de `reLeonardi/maringa-finder-web`. As próximas alterações desta versão devem ser feitas neste repositório da Maringá.
 
 ## O que foi preservado
 
