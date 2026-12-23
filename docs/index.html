@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="application-name" content="Maringá Finder Web"><meta name="application-version" content="0.1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://www.avpdocumentacao.com.br https://avpdocumentacao.com.br; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Comparativo de cotações | Maringá Finder</title>
+<link rel="stylesheet" href="comparativo.css">
+<script src="documentacao.js" defer></script>
+<script src="cambio.js" defer></script>
+<script src="duracao.js" defer></script>
+<script src="catalogo.js" defer></script>
+<script src="marcas.js" defer></script>
+<script src="comparativo.js" defer></script>
+</head>
+<body class="modo-manual"><main>
+<header><div id="marcas-previa" class="marcas" hidden></div><strong>Maringá Finder</strong><h1>Comparativo de cotações</h1></header><noscript><p>Ative o JavaScript do navegador para preencher e gerar o comparativo.</p></noscript>
+<p id="consulta"></p>
+<form id="editor" hidden novalidate autocomplete="off">
+<fieldset id="selecao-cliente"><legend>Cliente do comparativo</legend>
+<label>Cliente (opcional)<select id="cliente"><option value="">Sem cliente — somente Maringá</option></select></label>
+<p id="status-cliente" role="status">Carregando logo da Maringá…</p>
+</fieldset>
+<section aria-labelledby="titulo-opcoes"><h2 id="titulo-opcoes">Opções adicionadas</h2>
+<p id="ajuda-opcoes">Adicione até três alternativas. Cada opção mantém seus próprios voos e valores.</p>
+<div id="opcoes-salvas"></div></section>
+<fieldset id="rascunho">
+<legend id="titulo-rascunho">Nova opção</legend>
+<label>Título da opção<input id="titulo-opcao" maxlength="160" placeholder="Ex. Voos diretos"></label>
+<div class="rolagem-tabela"><table aria-label="Itinerário em edição"><thead><tr><th>Origem</th><th>Destino</th><th>Data</th><th>Cia. aérea</th><th>Operado por</th><th>Voo</th><th>Aeronave</th><th>Classe</th><th>Saída</th><th>Chegada / data</th><th>Duração</th><th>Escalas</th><th></th></tr></thead><tbody id="itinerario"></tbody></table></div>
+<p id="ajuda-duracao" class="ajuda-duracao">Informe as siglas dos aeroportos para completar os nomes. A duração é calculada com datas, horários e fusos: preencha também a data de chegada. Para retomar o cálculo automático após editar a duração, apague o valor.</p>
+<div class="actions"><button type="button" id="adicionar-trecho">Adicionar trecho</button></div>
+<p id="ajuda-valores">Valor total da viagem por passageiro em BRL. USD é calculado automaticamente.</p>
+<div id="fontes"></div>
+<div class="actions"><button type="button" id="adicionar-fonte">Adicionar fonte</button></div>
+<div class="familia-beneficios familia-beneficios-editor"><label id="familia-manual-editor">Família tarifária<input id="familia-manual" placeholder="Ex. LIGHT"></label><div id="beneficios-editor" class="beneficios"></div></div>
+<label class="observacoes-opcao-editor">Regra Tarifária - Observações<textarea id="observacoes-opcao" rows="4" placeholder="Campo opcional. Informe regras de bagagem, alterações, reembolso ou assento para esta opção."></textarea></label>
+<div class="actions acoes-rascunho"><button type="button" id="adicionar-opcao">Adicionar opção</button><button type="button" id="salvar-edicao" hidden>Salvar alterações</button><button type="button" id="cancelar-edicao" hidden>Cancelar edição</button></div>
+<p id="status-opcao" role="status"></p>
+</fieldset>
+<fieldset id="documentacao-editor">
+<legend>Informações para a viagem</legend>
+<p>Viajante brasileiro · Viagem a negócios. Revise as informações da AVP e confirme destinos e conexões.</p>
+<div class="actions"><button type="button" id="pesquisar-documentacao">Pesquisar documentação</button></div>
+<p id="status-paises" role="status"></p><div id="paises-editor"></div>
+<div class="actions"><label>Adicionar país<select id="pais-adicionar"></select></label><button type="button" id="adicionar-pais">Adicionar país</button></div>
+<p class="fonte-documentacao">Identificação local dos aeroportos: <a href="https://openflights.org/data.php" target="_blank" rel="noopener noreferrer">OpenFlights · ODbL</a>.</p>
+</fieldset>
+<label>Observações opcionais<textarea id="observacoes" rows="3" placeholder="Inclua informações complementares, se necessário."></textarea></label>
+<div class="actions"><button type="submit">Visualizar Comparativo</button></div>
+</form>
+<p id="erro" role="alert"></p>
+<section id="previa" hidden>
+<div id="opcoes-previa"></div>
+<p id="nota-cambio"></p>
+<div id="documentacao-previa"></div>
+<footer id="bloco-padrao"></footer>
+<div class="toolbar actions"><button id="editar">Editar comparativo</button><button id="imprimir">Salvar como PDF</button><button id="copiar-imagem">Copiar imagem</button><span id="status-imagem" role="status"></span></div>
+</section>
+<template id="modelo-fonte"><div class="fonte grid">
+<label>Fonte<input name="fonte"></label>
+<label><span data-rotulo-valor>Valor total em BRL</span><input name="valor" inputmode="decimal" placeholder="Ex. 733,00"></label>
+<label data-coluna-taxas hidden>Taxas (BRL)<input name="taxas" inputmode="decimal" placeholder="0,00"></label>
+<label data-coluna-total hidden>Total + Taxas (BRL)<output name="total">—</output></label>
+<label data-coluna-cambio hidden>Câmbio (BRL por USD)<input name="cambio" inputmode="decimal" placeholder="Ex. 5,78"></label>
+<label>Valor total em USD<output name="usd">—</output></label>
+<button type="button" class="remover-fonte" aria-label="Remover fonte" title="Remover fonte"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button>
+</div></template>
+</main><datalist id="aeroportos-lista"></datalist><datalist id="companhias-lista"></datalist></body></html>

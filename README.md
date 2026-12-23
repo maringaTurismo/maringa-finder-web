@@ -1,57 +1,86 @@
 # Maringá Finder Web
 
-Versão web do Maringá Finder, desenvolvida em paralelo à extensão Chrome.
+Comparativo manual de cotações aéreas para consultores da Maringá Turismo. Versão **0.1.0**, adaptada do Comparativo Manual da extensão **2.0.16**.
 
-## Estado atual
+A aplicação está implementada em `docs/`, pronta para servir como site estático. A publicação no GitHub Pages ainda não está habilitada. O repositório continua privado; o site não possui login nesta etapa.
 
-Repositório privado criado com a proposta e o plano inicial. A aplicação web ainda não foi implementada nem publicada.
+## O que foi preservado
 
-A extensão existente permanece independente, no repositório [maringa-finder-agente](https://github.com/reLeonardi/maringa-finder-agente). Este projeto não modifica nem publica alterações nela.
-
-## Objetivo
-
-Permitir que consultores montem comparativos de cotações pelo navegador, sem instalar a extensão para o preenchimento manual. Preservar os campos, cálculos, identidade visual e exportações já validados.
-
-Referência funcional inicial: extensão 2.0.16, commit [b175331](https://github.com/reLeonardi/maringa-finder-agente/commit/b1753317a8cd46a8adee3aa47efc914bd87ab444). O reaproveitamento do código será feito por adaptação, sem sincronização automática entre os projetos.
-
-## Primeiro escopo: Comparativo Manual
-
+- Identidade visual, logos da Maringá e seleção opcional de Banco Safra.
 - Até três opções independentes, com edição, exclusão e visualização direta.
-- Origem/destino padronizados por sigla; companhias comercial e operadora.
-- Datas, horários, aeronave, voo, classe e detalhe opcional da classe.
-- Duração calculada com fusos, permitindo edição e indicação de mudança de dia.
-- Fontes editáveis, tarifa, taxas, Total + Taxas (BRL), câmbio manual e Total + Taxas (USD).
-- Totais e conversão automáticos; alternativas nacionais sem USD.
-- Benefícios e regras tarifárias, confirmação obrigatória do reembolso e observações por opção.
-- Logos da Maringá e seleção opcional de cliente, inicialmente Banco Safra.
-- Prévia, salvar como PDF e copiar imagem.
-- Avisos finais obrigatórios, definidos no código e sem edição pelo consultor.
-- Informações de viagem editáveis; viabilidade da consulta AVP diretamente no navegador a validar.
+- Aeroportos e companhias por sigla; companhia comercial e operadora, voo, aeronave, classe e detalhe pelo lápis.
+- Datas, horários, duração com fusos e edição manual, indicação de chegada em outro dia e escalas.
+- Tarifa e taxas por fonte, Total + Taxas (BRL), câmbio manual por fonte e Total + Taxas (USD). Alternativas nacionais sem USD.
+- Herança do câmbio da primeira fonte e data automática da cotação.
+- Reembolso obrigatório, bagagens, assento, item pessoal, detalhes e Regra Tarifária - Observações por opção.
+- Adicionar limpa o formulário; Editar recupera os campos; Visualizar salva o preenchimento atual, sem exigir adicionar antes.
+- Informações de viagem por país, campos editáveis e avisos finais obrigatórios definidos somente no código.
+- Visualização, Salvar como PDF e Copiar imagem.
 
-## Dados e arquitetura proposta
+O projeto é independente de [maringa-finder-agente](https://github.com/reLeonardi/maringa-finder-agente). Nenhum arquivo da extensão foi modificado. A referência utilizada é o commit [b175331](https://github.com/reLeonardi/maringa-finder-agente/commit/b1753317a8cd46a8adee3aa47efc914bd87ab444).
 
-Interface em HTML, CSS e JavaScript, com processamento das cotações no navegador. Sem banco de cotações no escopo inicial. Não registrar os dados dos voos ou valores em logs de aplicação.
+## Executar localmente
 
-A ausência de banco não torna o acesso privado. Controle de acesso corporativo, eventual autenticação e requisitos de segurança serão definidos antes da distribuição ampla. Senhas ou chaves secretas não devem ficar no código entregue ao navegador.
+Com Node.js 22 ou superior, na pasta do projeto:
 
-## Leitura do Lemontech
+```sh
+npm start
+```
 
-O objetivo futuro inclui manter as entradas manual e automática no mesmo sistema web. Um site independente não consegue ler o DOM de outra aba do Lemontech.
+Abra `http://127.0.0.1:4173/`. Não é necessário instalar dependências para servir o site. Para outro número de porta, defina a variável `PORT` antes de executar.
 
-A captura poderá ser estudada com extensão auxiliar autorizada ou integração com o fornecedor. Essa etapa será planejada separadamente, sem alterar a extensão atual. Leitura de imagens/OCR permanece fora do primeiro escopo.
+Para desenvolver e verificar:
 
-## Próximos passos
+```sh
+npm ci
+npm run check
+npm test
+```
 
-1. Adaptar o Comparativo Manual para execução web, removendo dependências de APIs Chrome desse fluxo.
-2. Validar formulário, cálculos, responsividade, logos, impressão e área de transferência em HTTPS.
-3. Avaliar restrições de acesso à AVP e outras consultas externas; manter alternativa editável quando necessário.
-4. Definir hospedagem e acesso com o TI. GitHub Pages é uma possibilidade técnica para a interface estática, condicionada ao plano, visibilidade, termos de uso e requisitos corporativos; não está habilitado.
-5. Realizar piloto com consultores.
-6. Planejar o recebimento dos dados do Lemontech.
+Não há build de produção: basta servir o conteúdo de `docs/`, mantendo os nomes e caminhos relativos dos arquivos. O site funciona também sob um subdiretório, como o endereço de projeto do GitHub Pages.
 
-## Regras de evolução
+## Uso e consultas externas
 
-- Alterações deste repositório não devem ser aplicadas à extensão sem solicitação específica.
-- Funcionalidades existentes devem ser reaproveitadas com validação, mantendo a experiência visual.
-- Dados incompletos ou ambíguos devem ser apresentados para conferência, sem preenchimento por suposição.
-- O site não deve ser apresentado como publicado ou pronto enquanto a implementação e a validação estiverem pendentes.
+Consulte [MANUAL.md](MANUAL.md) para o preenchimento e a exportação.
+
+A consulta AVP ocorre somente após Pesquisar documentação ou Adicionar país. A leitura automática depende da disponibilidade da fonte e da permissão CORS que ela conceder ao site. A extensão possui permissões diferentes de uma página web; a hospedagem estática não elimina essa restrição.
+
+Quando a consulta não puder ser concluída, os campos continuam editáveis e o botão Abrir fonte AVP permanece disponível. Há também Importar página da AVP: o consultor salva a página do país como HTML e escolhe esse arquivo. A leitura e a extração ocorrem localmente, sem upload. O país identificado pela página é conferido quando há metadados canônicos. Conteúdo importado deve ser revisado pelo consultor.
+
+O câmbio é manual nesta versão, como no manual da extensão; a conversão de tarifa mais taxas é local. Não há consulta automática ao BCB.
+
+## Dados e acesso
+
+- Cotações e alterações permanecem na memória da aba. Recarregar ou fechar a página inicia um novo preenchimento.
+- Não há banco, gravação em armazenamento do navegador, analytics ou envio de cotações para o GitHub.
+- PDFs e imagens são gerados no navegador. A cópia de imagem exige contexto seguro (HTTPS ou servidor local) e permissão do navegador.
+- A consulta AVP envia apenas a solicitação da página do país, sem cookies de autenticação. Como em qualquer acesso à internet, o fornecedor recebe os dados técnicos da requisição.
+- Login e controle corporativo de acesso são etapas futuras. Um repositório privado não garante que o site publicado pelo Pages seja privado.
+
+Veja [PUBLICACAO.md](PUBLICACAO.md) antes de habilitar a hospedagem. Nenhuma publicação, mudança de visibilidade ou acesso corporativo foi realizada nesta entrega.
+
+## Estrutura
+
+| Arquivo/pasta | Objetivo |
+| --- | --- |
+| `docs/index.html` | Entrada do comparativo manual |
+| `docs/comparativo.js` | Formulário, opções, validações, totais, prévia e imagem |
+| `docs/comparativo.css` | Identidade visual, layout responsivo e impressão |
+| `docs/catalogo.js` | Sugestões locais de aeroportos, cidades e companhias |
+| `docs/duracao.js` | Datas e duração com fusos dos aeroportos |
+| `docs/cambio.js` | Validação e conversão do câmbio manual |
+| `docs/documentacao.js` | Países, AVP, importação local de HTML e avisos finais |
+| `docs/marcas.js` | Clientes, logos e suas proporções |
+| `scripts/` | Servidor local e verificação de arquivos |
+| `tests/` | Testes automatizados do manual e adaptações web |
+
+Catálogos e atribuições em [DADOS-CATALOGO.md](DADOS-CATALOGO.md). Validações realizadas em [VALIDACAO.md](VALIDACAO.md).
+
+## Próximas etapas
+
+1. Confirmar a forma de publicação e o público autorizado.
+2. Validar o piloto com os consultores.
+3. Definir acesso corporativo e autenticação com o TI.
+4. Planejar separadamente a entrada dos dados do Lemontech, por extensão auxiliar ou integração autorizada. O site não lê outras abas.
+
+Leitura de imagens/OCR não faz parte desta versão.

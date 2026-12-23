@@ -1,0 +1,157 @@
+:root { color:#143823; background:#f8fafc; font:15px/1.45 Arial,sans-serif; }
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+body { margin:0; }
+main { margin:24px auto; padding:0 28px; width:max-content; min-width:100%; }
+header { border-top:5px solid #00a859; padding-top:14px; }
+h1 { margin:2px 0 18px; }
+h2,h3 { margin:12px 0; }
+fieldset { min-width:0; padding:16px; margin:20px 0; border:1px solid #cddbd4; border-radius:8px; }
+legend { font-weight:bold; }
+label { display:grid; gap:3px; }
+input,textarea,select { min-width:0; padding:7px; border:1px solid #83998c; border-radius:4px; font:inherit; color:inherit; background:white; }
+input,textarea { width:100%; }
+textarea { resize:vertical; line-height:1.5; }
+select { max-width:100%; }
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible { outline:2px solid #00a859; outline-offset:3px; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0; }
+button,.botao-fonte-avp { background:#205f40; color:white; border:0; border-radius:6px; padding:8px 12px; font:inherit; cursor:pointer; text-decoration:none; }
+button:disabled { opacity:.55; cursor:default; }
+button:hover:not(:disabled),.botao-fonte-avp:hover { background:#143823; }
+.fonte { margin:18px 0; padding:16px; background:white; border:1px solid #cddbd4; border-radius:10px; }
+.fonte.grid { display:grid; grid-template-columns:minmax(180px,1fr) minmax(160px,1fr) minmax(140px,1fr) 36px; align-items:end; gap:12px; }
+.fonte output { padding:7px; min-height:38px; font-variant-numeric:tabular-nums; }
+.remover-fonte { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; padding:0; background:#e9f1ed; color:#9f2727; }
+.remover-fonte:hover:not(:disabled) { background:#fbe9e9; }
+#titulo-opcao { max-width:800px; }
+table { border-collapse:collapse; table-layout:auto; width:100%; }
+th,td { padding:12px 10px; text-align:left; border-bottom:1px solid #cddbd4; }
+th { background:#e9f1ed; }
+.tabela-itinerario th,.tabela-itinerario td,#itinerario td { white-space:nowrap; }
+#itinerario input { box-sizing:content-box; padding:6px 4px; }
+#itinerario td input+input { margin-left:6px; }
+.tabela-valores { margin-top:28px; }
+.tabela-valores th:first-child { width:50%; }
+.tabela-valores th:nth-child(2),.tabela-valores th:nth-child(3) { width:25%; }
+.tabela-valores td { font-variant-numeric:tabular-nums; }
+.opcao-previa { margin:28px 0 40px; }
+.opcao-previa h2 { border-bottom:2px solid #00a859; padding-bottom:8px; }
+.opcao-salva { display:flex; gap:24px; justify-content:space-between; align-items:center; padding:8px 16px; margin:8px 0; background:white; border:1px solid #cddbd4; border-radius:8px; }
+#opcoes-salvas,#documentacao-editor,#editor>label,#documentacao-previa,#bloco-padrao,#nota-cambio { max-width:1200px; }
+#rascunho>label,#selecao { margin:12px 0; }
+.pais-editor { background:white; }
+.pais-editor>label { margin-bottom:12px; }
+.linha-opcao { display:flex; align-items:center; gap:8px; }
+.linha-opcao input { width:auto; }
+.status-documentacao,.perfil-viajante,.fonte-documentacao,#nota-cambio,#status-cambio { font-size:.85em; color:#52695a; overflow-wrap:anywhere; }
+#status-cambio { max-width:1000px; }
+#documentacao-previa { margin-top:26px; }
+.pais-previa { border-top:1px solid #00a859; padding:10px 0 16px; }
+.pais-previa h4 { margin:14px 0 4px; }
+.pais-previa p { margin:4px 0 10px; }
+.texto-documentacao { white-space:pre-wrap; overflow-wrap:anywhere; }
+#bloco-padrao { margin:24px 0; padding:12px; background:#e9f1ed; font-weight:bold; font-style:italic; }
+#bloco-padrao p { margin:3px 0; }
+#erro { color:#9f2727; max-width:1000px; }
+.ajuda-duracao { max-width:1200px; font-size:.85em; color:#52695a; }
+#editor [aria-invalid="true"] { border:2px solid #c33131; background:#fff7f7; }
+#editor [aria-invalid="true"]:focus-visible { outline-color:#c33131; }
+@media screen and (max-width:600px) {
+  .fonte.grid { grid-template-columns:minmax(140px,1fr) 36px; }
+  .fonte.grid>label { grid-column:1; }
+  .fonte.grid>.remover-fonte { grid-column:2; grid-row:3; }
+}
+@page { size:A4 landscape; margin:10mm; }
+@media print {
+  :root { background:white; font-size:10pt; }
+  main { margin:0; padding:0; min-width:0; width:100%; zoom:var(--escala-pdf,1); }
+  #editor,.toolbar,#erro { display:none!important; }
+  .tabela-itinerario { min-width:max-content; font-size:8pt; }
+  .tabela-itinerario th,.tabela-itinerario td { padding:10px 8px; }
+  #documentacao-previa,#bloco-padrao,#nota-cambio { max-width:100%; }
+  #bloco-padrao,tr { break-inside:avoid; }
+  h2,h3,h4 { break-after:avoid; }
+  thead { display:table-header-group; }
+  .texto-documentacao { orphans:3; widows:3; }
+  header,th,#bloco-padrao { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+}
+
+.fonte.grid.sem-usd { grid-template-columns:minmax(180px,1fr) minmax(160px,1fr) 36px; }
+.tabela-valores.sem-usd th:first-child { width:60%; }
+.tabela-valores.sem-usd th:nth-child(2) { width:40%; }
+#cambio-manual { max-width:1100px; margin:12px 0; }
+#cambio-manual summary { cursor:pointer; }
+@media screen and (max-width:600px) { .fonte.grid.sem-usd { grid-template-columns:minmax(140px,1fr) 36px; } }
+
+#selecao-cliente { max-width:1200px; }
+#selecao-cliente select { max-width:600px; }
+#status-cliente { font-size:.85em; }
+.marcas { display:flex; justify-content:space-between; align-items:center; gap:24px; margin:8px 0 24px; min-height:64px; }
+.marcas img { width:auto; height:auto; max-width:180px; max-height:64px; object-fit:contain; }
+@media print { .marcas { break-inside:avoid; } }
+
+.familia-beneficios { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin:12px 0; max-width:min(1200px,calc(100vw - 92px)); }
+.familia-beneficios p { margin:0; white-space:nowrap; }
+.beneficios { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+.beneficio { display:inline-flex; align-items:baseline; gap:4px; font-size:14px; }
+.incluido, select[data-estado="true"] { color:#16803c; }
+.nao-incluido, select[data-estado="false"] { color:#c33131; }
+.a-confirmar, select[data-estado=""] { color:#52695a; }
+.familia-beneficios-editor { display:block; }
+.familia-beneficios-editor #familia { margin-bottom:12px; }
+#familia-manual-editor { max-width:400px; margin-bottom:12px; }
+#beneficios-editor { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; min-width:0; }
+.beneficio-editor { display:grid; align-content:start; gap:8px; min-width:0; padding:12px; border:1px solid #cddbd4; border-radius:6px; background:white; }
+.beneficio-editor label { font-size:13px; gap:6px; }
+.beneficio-editor select { width:100%; font-size:14px; }
+.beneficio-editor details { font-size:13px; min-width:0; }
+.beneficio-editor summary { cursor:pointer; }
+.beneficio-editor details input { margin-top:6px; font-size:14px; }
+.observacoes-opcao-editor { margin:18px 0; max-width:min(1200px,calc(100vw - 92px)); }
+.regra-tarifaria { margin-top:18px; max-width:1200px; }
+.regra-tarifaria h3 { margin:0 0 6px; font-size:1em; }
+.observacoes-opcao { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media screen and (max-width:760px) { #beneficios-editor { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media screen and (max-width:520px) { #beneficios-editor { grid-template-columns:minmax(0,1fr); } }
+@media print { .familia-beneficios { break-inside:avoid; max-width:100%; } .observacoes-opcao { max-width:100%; orphans:3; widows:3; } }
+
+.modo-manual main { width:100%; }
+.modo-manual .importacao-avp { max-width:900px; margin-top:12px; font-size:14px; }
+.modo-manual .importacao-avp summary { cursor:pointer; }
+.modo-manual .importacao-avp input { max-width:600px; }
+.modo-manual #editor .rolagem-tabela { max-width:calc(100vw - 92px); overflow-x:auto; }
+.modo-manual #fontes { max-width:1200px; }
+.modo-manual .fonte.grid { grid-template-columns:minmax(160px,1.5fr) repeat(3,minmax(100px,1fr)) minmax(100px,.85fr) minmax(110px,1fr) 36px; }
+.modo-manual .fonte.grid.sem-usd { grid-template-columns:minmax(160px,1.5fr) repeat(3,minmax(100px,1fr)) 36px; }
+.modo-manual .fonte label { font-size:14px; }
+.modo-manual .fonte output { white-space:nowrap; font-weight:600; }
+.modo-manual #itinerario td { vertical-align:top; }
+.modo-manual .controle-chegada { display:flex; align-items:center; gap:6px; margin-top:6px; }
+.modo-manual .dias-chegada { font-size:13px; font-weight:600; padding:3px 6px; border-radius:4px; background:#e9f1ed; }
+.modo-manual .classe-controle { display:flex; gap:6px; align-items:center; }
+.modo-manual .editar-classe { padding:6px 8px; font-size:18px; line-height:1; background:#e9f1ed; color:#205f40; border:1px solid #cddbd4; }
+.modo-manual .editar-classe:hover:not(:disabled) { background:#dcebe2; color:#143823; }
+.modo-manual .editar-classe[data-preenchido="true"] { border-color:#00a859; }
+.modo-manual #itinerario [data-campo="classeDetalhe"] { display:block; margin:6px 0 0; }
+.modo-manual .acoes-rascunho { position:sticky; bottom:0; z-index:2; padding:12px; background:#f8fafc; border-top:1px solid #cddbd4; }
+.modo-manual .tabela-valores.tarifas-manuais th { width:auto; white-space:nowrap; }
+.modo-manual .tabela-valores.tarifas-manuais td { white-space:nowrap; }
+@media print { .modo-manual .opcao-previa { break-inside:avoid; } }
+@media screen and (max-width:1050px) {
+  .modo-manual .fonte.grid,.modo-manual .fonte.grid.sem-usd { grid-template-columns:repeat(3,minmax(0,1fr)) 36px; }
+  .modo-manual .fonte.grid>label:nth-of-type(3n+1) { grid-column:1; }
+  .modo-manual .fonte.grid>label:nth-of-type(3n+2) { grid-column:2; }
+  .modo-manual .fonte.grid>label:nth-of-type(3n) { grid-column:3; }
+  .modo-manual .fonte.grid>.remover-fonte { grid-column:4; grid-row:1; }
+}
+@media screen and (max-width:680px) {
+  .modo-manual .fonte.grid,.modo-manual .fonte.grid.sem-usd { grid-template-columns:repeat(2,minmax(0,1fr)) 36px; }
+  .modo-manual .fonte.grid>label:nth-of-type(odd) { grid-column:1; }
+  .modo-manual .fonte.grid>label:nth-of-type(even) { grid-column:2; }
+  .modo-manual .fonte.grid>.remover-fonte { grid-column:3; }
+}
+@media screen and (max-width:480px) {
+  .modo-manual .fonte.grid,.modo-manual .fonte.grid.sem-usd { grid-template-columns:minmax(140px,1fr) 36px; }
+  .modo-manual .fonte.grid>label:nth-of-type(n) { grid-column:1; }
+  .modo-manual .fonte.grid>.remover-fonte { grid-column:2; grid-row:1; }
+}
