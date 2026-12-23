@@ -4,13 +4,17 @@ O conteúdo de `docs/` está pronto para hospedagem estática. A aplicação nã
 
 ## Situação da publicação
 
-Publicado em 23/12/2026, após autorização do responsável para tornar o repositório público e habilitar o Pages.
+Publicado na conta **maringaTurismo** em 23/12/2026, após autorização do responsável para copiar o projeto e publicá-lo com o endereço da Maringá. O histórico do repositório original foi preservado pela importação.
 
-- Site: https://releonardi.github.io/maringa-finder-web/
-- Repositório público: https://github.com/reLeonardi/maringa-finder-web
+- Site: https://maringaturismo.github.io/maringa-finder-web/
+- Repositório público: https://github.com/maringaTurismo/maringa-finder-web
 - Fonte: branch `main`, pasta `/docs`, com HTTPS obrigatório.
 - Aplicação estática, sem login nesta etapa. O código e os logos são públicos. Cotações preenchidas permanecem na memória da aba e não são enviadas ao GitHub pelo aplicativo.
 - A extensão continua independente e não foi alterada para esta publicação.
+
+O deployment [51411919521](https://github.com/maringaTurismo/maringa-finder-web/actions/runs/51411919521) publicou os mesmos arquivos da aplicação do commit importado `a00989c2f4c5008a88f21b9090bcd8800ee6b485`. No novo endereço foram conferidos o formulário, a seleção Banco Safra e os dois logos, a normalização GRU–MIA/LA, a duração de 8h 30m e chegada +1 dia, os totais de R$ 1.100,00 e US$ 190,31 com câmbio manual 5,78, a prévia e a confirmação de cópia de imagem. O recarregamento limpou o teste fictício. A consulta AVP real não foi validada nesta migração; a validação local do PDF e os demais testes estão em [VALIDACAO.md](VALIDACAO.md).
+
+As próximas alterações desta versão devem ser feitas no repositório da Maringá. A cópia original em `reLeonardi/maringa-finder-web` não foi desativada nem modificada nesta migração.
 
 ## Acesso e decisões futuras
 
@@ -26,7 +30,7 @@ Conferir também os termos e limites do Pages para a finalidade corporativa esco
 
 ## Configuração aplicada
 
-1. Abrir Settings → Pages no repositório `reLeonardi/maringa-finder-web`.
+1. Abrir Settings → Pages no repositório `maringaTurismo/maringa-finder-web`.
 2. Em Build and deployment, escolher Deploy from a branch.
 3. Selecionar `main` e a pasta `/docs`.
 4. Salvar e aguardar o deployment do Pages terminar com sucesso.
