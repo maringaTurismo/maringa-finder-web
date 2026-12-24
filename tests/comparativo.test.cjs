@@ -36,7 +36,7 @@ async function comparativoManual() {
   const a=ambiente(code('index.html')),acessos={leitura:0,escrita:0,cambio:0,avp:[]};
   // Ausência de APIs de extensão: qualquer referência a chrome gera ReferenceError.
   a.sandbox.fetch=async url=>{
-    acessos.avp.push(String(url));assert(String(url).startsWith('https://www.avpdocumentacao.com.br/destinos/pais/'));
+    acessos.avp.push(String(url));assert(String(url).startsWith('https://maringa-finder-avp.leonardi-maringa.workers.dev/avp?pais='));
     return {ok:true,text:async()=>'<div id="negocios"><div class="answer"><p>Passaporte válido para embarque. Regra de teste.</p></div></div>'};
   };
   for(const [arquivo,api]of [['documentacao.js','DocumentacaoFinder'],['cambio.js','CambioFinder'],['duracao.js','DuracaoFinder'],['catalogo.js','CatalogoFinder'],['marcas.js','MarcasFinder']]){
@@ -254,7 +254,7 @@ test('web inicia diretamente, sem APIs da extensão nem consultas no carregament
   assert.equal(a.document.querySelector('#controles-cambio'),null);assert.equal(a.document.querySelector('#selecao'),null);
   assert.deepEqual(a.acessos.avp,[]);assert.equal(a.run('opcoes.length'),0);
   const csp=a.document.querySelector('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
-  assert(csp.includes("connect-src 'self' https://www.avpdocumentacao.com.br"));
+  assert(csp.includes("connect-src 'self' https://maringa-finder-avp.leonardi-maringa.workers.dev"));
   assert(csp.includes("worker-src 'self'"));assert(!csp.includes("'unsafe-eval'"));
   assert(a.document.querySelector('#copiar-imagem'));assert(a.document.querySelector('#imprimir'));
 });
