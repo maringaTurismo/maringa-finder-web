@@ -326,3 +326,15 @@ test('importação incompleta não herda câmbio antigo nem trata taxas não lid
  a.run('window.ComparativoSabre.preencher(imagem,"Sabre")');assert.equal(a.document.querySelector('[name="valor"]').value,'');assert.equal(a.document.querySelector('[name="cambio"]').value,'');assert.equal(a.document.querySelector('[name="valor"]').getAttribute('aria-invalid'),'true');
  a.document.querySelector('[aria-label="Reembolso"]').value='false';assert.throws(()=>a.run('salvarOpcao()'),/tarifa/);
 });
+
+test('busca externa usa o itinerário atual e preserva fontes/valores',async()=>{
+ const a=await comparativoManual();a.load('fontes-externas.js');a.sandbox.FontesExternas=a.sandbox.window.FontesExternas;
+ const abertas=[];a.sandbox.window.open=()=>({opener:{},location:{replace:url=>abertas.push(url)}});
+ preencherTrecho(a,{origemNome:'GRU',destinoNome:'JFK',dataFormatada:'2027-02-22'});
+ const antes=a.document.querySelector('#fontes').innerHTML;
+ a.document.querySelector('#pesquisar-fontes').click();
+ assert.equal(abertas.length,4);assert(abertas.some(u=>u.includes('oneway/GRU/JFK/2027-02-22')));assert(abertas.some(u=>u.includes('rtn=0')));
+ assert.equal(a.document.querySelector('#fontes').innerHTML,antes);
+ const urls=a.sandbox.FontesExternas.urls([{origem:'GRU',destino:'JFK',dataFormatada:'2027-02-22'},{origem:'JFK',destino:'GRU',dataFormatada:'2027-02-28'}]);
+ assert(urls.some(f=>f.url.includes('roundtrip/GRU/JFK/2027-02-22/2027-02-28')));assert(urls.some(f=>f.url.includes('rtn=1')));
+});
