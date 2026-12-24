@@ -2,20 +2,20 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="application-name" content="Maringá Finder Web"><meta name="application-version" content="0.2.0">
+<meta name="application-name" content="Maringá Finder Web"><meta name="application-version" content="0.2.1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://www.avpdocumentacao.com.br https://avpdocumentacao.com.br; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Comparativo de cotações | Maringá Finder</title>
-<link rel="stylesheet" href="comparativo.css?v=0.2.0">
-<script src="documentacao.js?v=0.2.0" defer></script>
-<script src="cambio.js?v=0.2.0" defer></script>
-<script src="duracao.js?v=0.2.0" defer></script>
-<script src="catalogo.js?v=0.2.0" defer></script>
-<script src="marcas.js?v=0.2.0" defer></script>
-<script src="sabre-ocr.js?v=0.2.0" defer></script>
-<script src="sabre-parser.js?v=0.2.0" defer></script>
-<script src="comparativo.js?v=0.2.0" defer></script>
-<script src="sabre-importacao.js?v=0.2.0" defer></script>
+<link rel="stylesheet" href="comparativo.css?v=0.2.1">
+<script src="documentacao.js?v=0.2.1" defer></script>
+<script src="cambio.js?v=0.2.1" defer></script>
+<script src="duracao.js?v=0.2.1" defer></script>
+<script src="catalogo.js?v=0.2.1" defer></script>
+<script src="marcas.js?v=0.2.1" defer></script>
+<script src="sabre-ocr.js?v=0.2.1" defer></script>
+<script src="sabre-parser.js?v=0.2.1" defer></script>
+<script src="comparativo.js?v=0.2.1" defer></script>
+<script src="sabre-importacao.js?v=0.2.1" defer></script>
 </head>
 <body class="modo-manual"><main>
 <header><div id="marcas-previa" class="marcas" hidden></div><strong>Maringá Finder</strong><h1>Comparativo de cotações</h1></header><noscript><p>Ative o JavaScript do navegador para preencher e gerar o comparativo.</p></noscript>
@@ -27,15 +27,14 @@
 </fieldset>
 <details id="importacao-sabre" class="importacao-sabre">
 <summary>Preencher por imagem do Sabre <span class="sabre-selo">Leitura local</span></summary>
-<p>Uma imagem por opção. Selecione o print completo do decoder, confira o ano e revise os dados antes de preencher.</p>
+<p>Uma imagem por opção. Selecione o print completo do decoder, revise os dados antes de preencher.</p>
 <div id="sabre-colar" class="sabre-colar" tabindex="0" role="group" aria-label="Colar imagem do Sabre">
 <strong>Clique aqui e cole a imagem com Ctrl+V</strong><span>ou selecione um arquivo PNG, JPEG ou WebP de até 10 MB.</span>
 <label>Imagem do decoder Sabre<input id="sabre-imagem" type="file" accept="image/png,image/jpeg,image/webp"></label>
 </div>
 <p class="sabre-privacidade">A imagem é lida neste navegador. Não é enviada para serviços de inteligência artificial nem armazenada pelo comparativo.</p>
-<div class="sabre-controles"><label><span>Ano do primeiro trecho <span aria-hidden="true">*</span></span><input id="sabre-ano" type="number" min="2000" max="2100" step="1" inputmode="numeric" placeholder="Ex. 2027" aria-describedby="sabre-ajuda-ano"></label>
-<label>Fonte da cotação<input id="sabre-fonte" value="Sabre" maxlength="80"></label></div>
-<p id="sabre-ajuda-ano" class="ajuda-duracao">O decoder pode mostrar somente dia e mês. Informe o ano da viagem; o prazo da tarifa não é a data do voo.</p>
+<div class="sabre-controles"><label>Fonte da cotação<input id="sabre-fonte" value="Sabre" maxlength="80"></label></div>
+<p class="ajuda-duracao">As datas usam a próxima ocorrência a partir de hoje, no horário de Brasília: neste ano ou no próximo. Revise as datas antes de preencher.</p>
 <div class="actions"><button id="sabre-cancelar" type="button" hidden>Cancelar leitura</button><button id="sabre-limpar" type="button" hidden>Remover imagem</button></div>
 <progress id="sabre-progresso" max="100" value="0" hidden aria-label="Progresso da leitura"></progress>
 <p id="sabre-status" role="status" aria-live="polite"></p><p id="sabre-erro" role="alert"></p>

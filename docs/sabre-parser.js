@@ -75,20 +75,27 @@ window.SabreParser = (() => {
     return {tarifa,taxas,total,cambio:Number.isFinite(cambio)&&cambio>0?cambio:null,tarifaUSD:ler('VALOR\\s*DA\\s*TARIFA','USD')};
   }
   const cabecalho = ['DATA','SEMANA','CIAAEREA','VOO','CLASSE','ORIGEM','DESTINO','SAIDA','CHEGADA','DURACAO','AERONAVE','ESCALAS','STATUS'];
-  function interpretar(bruto, ano, catalogo) {
+  function interpretar(bruto, referencia, catalogo) {
     if (!catalogo || !Array.isArray(bruto?.tabela) || bruto.tabela.length < 2 || bruto.tabela.length > 21 || bruto.tabela.some(l => !Array.isArray(l) || l.length !== 13))
       throw Error('Não foi possível identificar os trechos do decoder Sabre.');
     const header = bruto.tabela[0].map(chave);
     if (header.filter((s,i)=>s===cabecalho[i]||s.includes(cabecalho[i])).length < 8 || !header[5].includes('ORIGEM') || !header[6].includes('DESTINO'))
       throw Error('O cabeçalho não foi reconhecido com segurança. Use um print mais nítido da tabela completa.');
-    const avisos = [], temAno = /^\d{4}$/.test(String(ano)) && Number(ano)>=2000 && Number(ano)<=2100;
-    let anoAtual = temAno ? Number(ano) : null, anterior = null;
+    const hoje = referencia || new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(hoje) || data(diaMes(hoje.slice(8,10)+'/'+hoje.slice(5,7)),Number(hoje.slice(0,4))) !== hoje) throw Error('Data atual inválida. Confira o relógio do computador.');
+    const avisos = [], anoBase = Number(hoje.slice(0,4));
+    let anterior = hoje;
     const trechos = bruto.tabela.slice(1).filter(l=>l.some(Boolean)).map((row,i) => {
       const [dia,semana,cia,voo,cabine,origem,destino,saida,chegada,tempo,aviao,escalas] = row.map(t=>String(t||'').trim().slice(0,180));
       const d = diaMes(dia);
-      if (d?.ano) anoAtual = d.ano;
-      if (!d?.ano && d?.mes===1 && anterior?.mes===12 && anoAtual) {anoAtual++;avisos.push(`Trecho ${i+1}: virada de ano identificada; confira a data.`);}
-      const dataFormatada = data(d,anoAtual), t = {origemNome:aeroporto(origem,catalogo),destinoNome:aeroporto(destino,catalogo),
+      let dataFormatada = '';
+      for (const ano of [anoBase,anoBase+1]) {
+        if(d?.ano && d.ano!==ano)continue;
+        const candidata=data(d,ano);
+        if(candidata && candidata>=anterior){dataFormatada=candidata;break;}
+      }
+      const anoAtual=dataFormatada?Number(dataFormatada.slice(0,4)):null;
+      const t = {origemNome:aeroporto(origem,catalogo),destinoNome:aeroporto(destino,catalogo),
         companhia:companhia(cia,catalogo),companhiaOperadora:'',voo:/^\d{1,5}[A-Z]?$/.test(voo.replace(/\s/g,''))?voo.replace(/\s/g,''):'',
         ...classe(cabine),dataFormatada,saida:hora(saida),chegada:hora(chegada),
         aeronave:/^[A-Z0-9][A-Z0-9 /.-]{0,60}$/i.test(aviao)?aviao:'',escalas:/^\d{1,2}$/.test(escalas)?escalas:'',duracao:duracao(tempo)};
@@ -101,13 +108,13 @@ window.SabreParser = (() => {
       if (dataFormatada && t.dataChegada && t.dataChegada < dataFormatada) {t.dataChegada='';avisos.push(`Trecho ${i+1}: confira a data de chegada.`);}
       for (const [campo,nome] of [['origemNome','aeroporto de origem'],['destinoNome','aeroporto de destino'],['companhia','companhia aérea'],['voo','número do voo'],['classe','classe'],['saida','saída'],['chegada','chegada'],['escalas','escalas']])
         if (!t[campo]) avisos.push(`Trecho ${i+1}: revise ${nome}; o campo não foi identificado.`);
-      if (temAno && !dataFormatada) avisos.push(`Trecho ${i+1}: a data não pôde ser validada.`);
+      if (!dataFormatada) avisos.push(`Trecho ${i+1}: a data não pôde ser validada.`);
       if (dataFormatada) {
         const dias=['DOMINGO','SEGUNDA','TERCA','QUARTA','QUINTA','SEXTA','SABADO'];
         const diaLido=dias.findIndex(diaSemana=>chave(semana).includes(diaSemana));
-        if(diaLido>=0 && diaLido!==new Date(dataFormatada+'T12:00:00Z').getUTCDay()) avisos.push(`Trecho ${i+1}: o ano informado não corresponde ao dia da semana do print. Confira.`);
+        if(diaLido>=0 && diaLido!==new Date(dataFormatada+'T12:00:00Z').getUTCDay()) avisos.push(`Trecho ${i+1}: a data calculada não corresponde ao dia da semana do print. Confira.`);
       }
-      anterior = d || anterior;
+      if(dataFormatada)anterior=dataFormatada;
       return {...t,lido:{data:dia,origem,destino,companhia:cia,classe:cabine}};
     });
     if (!trechos.length || !trechos.some(t=>t.voo&&t.saida)) throw Error('Nenhum voo foi identificado com segurança. Use um print mais nítido.');
@@ -115,9 +122,8 @@ window.SabreParser = (() => {
     const valoresValidos = v.tarifa>0 && v.taxas!==null && (v.total===null || Math.abs(soma-Math.round(v.total*100))<=1);
     if (!valoresValidos) avisos.push('Tarifa e taxas não foram reconhecidas ou não conferem com o total. Os valores ficarão em branco para preenchimento manual.');
     if (!v.cambio) avisos.push('O câmbio não foi identificado. Informe-o no comparativo antes de gerar a cotação internacional.');
-    if (!temAno) avisos.unshift('Informe o ano do primeiro trecho antes de preencher o comparativo.');
     avisos.push('Companhia operadora, família tarifária, reembolso e bagagens não constam neste modelo. Confirme essas informações no formulário.');
-    return {trechos,valores:v,valoresValidos,avisos:[...new Set(avisos)],anoConfirmado:temAno,titulo:'Voos do Sabre'};
+    return {trechos,valores:v,valoresValidos,avisos:[...new Set(avisos)],titulo:'Voos do Sabre'};
   }
   return {interpretar,dinheiro,valores,diaMes};
 })();

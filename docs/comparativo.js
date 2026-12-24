@@ -445,8 +445,8 @@ iniciar();
 window.ComparativoSabre = {
   temDados: rascunhoManualTemDados,
   preencher(dados, fonte) {
-    if (!dados?.anoConfirmado || !dados.trechos?.length || dados.trechos.length > 20)
-      throw Error('Confira a imagem e informe o ano da viagem antes de preencher.');
+    if (!dados?.trechos?.length || dados.trechos.length > 20)
+      throw Error('Confira os trechos reconhecidos antes de preencher.');
     if (emEdicao===null && opcoes.length>=3) throw Error('Já existem três opções. Abra uma delas em Editar ou exclua uma opção antes de importar.');
     const trechos=dados.trechos.map(t=>{
       const copia={};for(const k of [...campos.map(c=>c[0]),'dataChegada','dataChegadaManual','classeDetalhe'])copia[k]=t[k]??'';

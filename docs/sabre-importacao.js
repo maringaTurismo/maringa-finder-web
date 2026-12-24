@@ -2,7 +2,7 @@
 (() => {
   const buscar = id => document.getElementById(id), painel = buscar('importacao-sabre');
   if (!painel || !window.ComparativoSabre) return;
-  const arquivo=buscar('sabre-imagem'),ano=buscar('sabre-ano'),fonte=buscar('sabre-fonte'),status=buscar('sabre-status'),erro=buscar('sabre-erro');
+  const arquivo=buscar('sabre-imagem'),fonte=buscar('sabre-fonte'),status=buscar('sabre-status'),erro=buscar('sabre-erro');
   const cancelar=buscar('sabre-cancelar'),limpar=buscar('sabre-limpar'),progresso=buscar('sabre-progresso'),revisao=buscar('sabre-revisao');
   const substituir=buscar('sabre-substituir'),substituirLabel=buscar('sabre-substituir-label'),aplicar=buscar('sabre-aplicar');
   let bruto=null,interpretado=null,urlImagem='',leitura=0,ocupado=false;
@@ -17,7 +17,7 @@
     if(!bruto)return;
     erro.textContent='';
     try{
-      interpretado=SabreParser.interpretar(bruto,ano.value,CatalogoFinder);
+      interpretado=SabreParser.interpretar(bruto,null,CatalogoFinder);
       const root=buscar('sabre-resumo');root.replaceChildren(el('h3','Dados reconhecidos — confira antes de preencher'));
       const rolagem=el('div');rolagem.className='rolagem-tabela';
       const tabela=el('table'),cab=el('thead'),tr=el('tr');tabela.setAttribute('aria-label','Revisão da imagem do Sabre');
@@ -31,7 +31,7 @@
       const v=interpretado.valores,financeiro=el('p');financeiro.className='sabre-valores';
       financeiro.textContent='Tarifa em BRL: '+moeda(v.tarifa)+' · Taxas: '+moeda(v.taxas)+' · Total lido: '+moeda(v.total)+' · Câmbio: '+(v.cambio?String(v.cambio).replace('.',','):'Não identificado');root.append(financeiro);
       const aviso=buscar('sabre-avisos');aviso.replaceChildren(...interpretado.avisos.map(a=>el('li',a)));
-      ano.removeAttribute('aria-invalid');revisao.hidden=false;aplicar.disabled=false;atualizarSubstituicao();
+      revisao.hidden=false;aplicar.disabled=false;atualizarSubstituicao();
     }catch(e){interpretado=null;revisao.hidden=true;erro.textContent=e.message;}
   }
   async function ler(file) {
@@ -44,13 +44,13 @@
       if(id!==leitura)return;
       bruto=resultado;
       urlImagem=URL.createObjectURL(file);buscar('sabre-previa-imagem').src=urlImagem;
-      resumo();if(interpretado)status.textContent=`Leitura concluída: ${interpretado.trechos.length} trecho(s). Confira o ano e os dados abaixo.`;
+      resumo();if(interpretado)status.textContent=`Leitura concluída: ${interpretado.trechos.length} trecho(s). Confira as datas e os dados abaixo.`;
     }catch(e){if(id===leitura){erro.textContent=e.message||'Não foi possível ler a imagem. Tente um print mais nítido ou preencha manualmente.';status.textContent='';}}
     finally{if(id===leitura)emLeitura(false);}
   }
   function remover() {
     leitura++;SabreOCR.cancelar();emLeitura(false);bruto=null;interpretado=null;arquivo.value='';revisao.hidden=true;limpar.hidden=true;substituir.checked=false;
-    status.textContent='';erro.textContent='';ano.removeAttribute('aria-invalid');buscar('sabre-resumo').replaceChildren();buscar('sabre-avisos').replaceChildren();
+    status.textContent='';erro.textContent='';buscar('sabre-resumo').replaceChildren();buscar('sabre-avisos').replaceChildren();
     buscar('sabre-previa-imagem').removeAttribute('src');if(urlImagem){URL.revokeObjectURL(urlImagem);urlImagem='';}
   }
   arquivo.addEventListener('change',()=>{if(arquivo.files[0])ler(arquivo.files[0]);});
@@ -60,14 +60,13 @@
     if(imagens.length){e.preventDefault();ler(imagens[0].getAsFile());}
   });
   cancelar.addEventListener('click',()=>{remover();status.textContent='Leitura cancelada. O formulário foi preservado.';});
-  limpar.addEventListener('click',remover);ano.addEventListener('input',resumo);
+  limpar.addEventListener('click',remover);
   painel.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.preventDefault();});
   document.getElementById('editor').addEventListener('input',e=>{if(!painel.contains(e.target)){substituir.checked=false;atualizarSubstituicao();}});
   painel.addEventListener('toggle',()=>{if(painel.open)atualizarSubstituicao();});
   aplicar.addEventListener('click',()=>{
     erro.textContent='';
     if(!interpretado)return;
-    if(!interpretado.anoConfirmado){ano.setAttribute('aria-invalid','true');erro.textContent='Informe o ano do primeiro trecho. O prazo da tarifa não é o ano da viagem.';ano.focus();return;}
     if(!fonte.value.trim()){fonte.setAttribute('aria-invalid','true');erro.textContent='Informe o nome da fonte da cotação.';fonte.focus();return;}
     fonte.removeAttribute('aria-invalid');atualizarSubstituicao();
     if(ComparativoSabre.temDados()&&!substituir.checked){erro.textContent='O formulário já contém dados. Confirme a substituição desta opção para continuar.';substituir.focus();return;}
