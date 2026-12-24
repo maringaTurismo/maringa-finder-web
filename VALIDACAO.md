@@ -1,4 +1,4 @@
-# Validação da versão web 0.2.0
+# Validação da versão web 0.2.1
 
 Referência funcional: Comparativo Manual da extensão 2.0.16, commit `b1753317a8cd46a8adee3aa47efc914bd87ab444`.
 
@@ -37,9 +37,9 @@ Verificação em Chromium headless, idioma pt-BR e fuso America/Sao_Paulo, com d
 - PDF gerado e cópia real de PNG para a área de transferência, com leitura de confirmação.
 - Recarregamento inicia uma cotação vazia, sem recuperar dados de armazenamento.
 
-Na versão 0.1.0, no mesmo cenário de preenchimento, a tela inicial e o PNG exportado foram idênticos aos da extensão 2.0.16, byte a byte. As opções salvas também foram comparadas e coincidiram. As duas páginas do PDF coincidiram em texto e pixels renderizados. A versão 0.2.0 acrescenta a entrada opcional por imagem ao editor e mantém o processo existente de geração de PDF/PNG.
+Na versão 0.1.0, no mesmo cenário de preenchimento, a tela inicial e o PNG exportado foram idênticos aos da extensão 2.0.16, byte a byte. As opções salvas também foram comparadas e coincidiram. As duas páginas do PDF coincidiram em texto e pixels renderizados. A versão 0.2.1 acrescenta a entrada opcional por imagem ao editor e mantém o processo existente de geração de PDF/PNG.
 
-## OCR real e fluxo completo — 0.2.0
+## OCR real e fluxo completo — 0.2.1
 
 Em Chromium, com os dois prints do decoder fornecidos pelo usuário, foram validados:
 
@@ -76,3 +76,6 @@ A impressão/PDF mantém a validação local descrita acima. A consulta AVP real
 A consulta AVP foi simulada nos testes reprodutíveis. Disponibilidade e permissão CORS devem ser conferidas na origem de hospedagem definitiva. O teste local não comprova acesso corporativo, autenticação ou compatibilidade com todos os navegadores. A publicação no Pages foi verificada separadamente, como descrito acima.
 
 Nenhuma sessão real do Lemontech nem cotação de cliente foi usada. A extensão de referência não foi alterada. PDFs, imagens e páginas de teste com dados fictícios ficam fora dos arquivos publicados.
+
+
+Atualização 0.2.1: removido o campo de ano. Datas sem ano usam a próxima ocorrência a partir da data atual em Brasília (ano atual ou seguinte), mantendo a sequência dos trechos e a virada de ano na chegada. Datas continuam editáveis no formulário.

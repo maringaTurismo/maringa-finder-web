@@ -1,6 +1,6 @@
 # Maringá Finder Web
 
-Comparativo manual de cotações aéreas para consultores da Maringá Turismo. Versão **0.2.0**, adaptada do Comparativo Manual da extensão **2.0.16**, com preenchimento opcional por imagem do decoder Sabre.
+Comparativo manual de cotações aéreas para consultores da Maringá Turismo. Versão **0.2.1**, adaptada do Comparativo Manual da extensão **2.0.16**, com preenchimento opcional por imagem do decoder Sabre.
 
 A aplicação está publicada no GitHub Pages: **[Abrir Maringá Finder Web](https://maringaturismo.github.io/maringa-finder-web/)**.
 
@@ -47,7 +47,7 @@ Não há build de produção: basta servir o conteúdo de `docs/`, mantendo os n
 
 ### Preencher com print do decoder Sabre
 
-Abra **Preencher por imagem do Sabre**, selecione um PNG/JPEG/WebP ou clique na área indicada e cole com Ctrl+V. Informe o ano do primeiro trecho, confira a tabela reconhecida e clique em **Preencher campos desta opção**. A imagem preenche somente o formulário atual; use as opções normais de adicionar, editar ou visualizar para continuar. A substituição de um rascunho existente exige confirmação.
+Abra **Preencher por imagem do Sabre**, selecione um PNG/JPEG/WebP ou clique na área indicada e cole com Ctrl+V. Confira a tabela reconhecida e clique em **Preencher campos desta opção**. A imagem preenche somente o formulário atual; use as opções normais de adicionar, editar ou visualizar para continuar. A substituição de um rascunho existente exige confirmação.
 
 São lidos os trechos, datas e horários locais, companhia comercial, voo, cabine/letra da classe, aeronave, duração, escalas, tarifa equivalente em BRL, taxas e câmbio. O USD total continua calculado sobre tarifa mais taxas. O prazo da tarifa não é interpretado como data do voo. Companhia operadora, família tarifária, reembolso e bagagens ficam para confirmação do consultor quando ausentes. Reembolso continua obrigatório e sem valor padrão.
 
@@ -97,3 +97,6 @@ Catálogos e atribuições em [DADOS-CATALOGO.md](DADOS-CATALOGO.md). Validaçõ
 3. Planejar separadamente a entrada dos dados do Lemontech, por extensão auxiliar ou integração autorizada. O site não lê outras abas.
 
 A leitura de outros layouts e documentos pode ser adicionada posteriormente; este piloto atende à tabela do decoder Sabre.
+
+
+Atualização 0.2.1: removido o campo de ano. Datas sem ano usam a próxima ocorrência a partir da data atual em Brasília (ano atual ou seguinte), mantendo a sequência dos trechos e a virada de ano na chegada. Datas continuam editáveis no formulário.

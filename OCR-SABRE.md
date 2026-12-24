@@ -1,8 +1,8 @@
-# Importação de imagens do decoder Sabre — 0.2.0
+# Importação de imagens do decoder Sabre — 0.2.1
 
 ## Fluxo e responsabilidade
 
-O consultor seleciona ou cola uma imagem por opção, confirma o ano do primeiro trecho e revisa o resultado. Nenhum rascunho existente é substituído sem marcar a confirmação. A importação não adiciona uma opção automaticamente, não muda o cliente/logos, não pesquisa documentação e não gera o comparativo sem a revisão normal do formulário.
+O consultor seleciona ou cola uma imagem por opção, revisa as datas calculadas e o resultado. Nenhum rascunho existente é substituído sem marcar a confirmação. A importação não adiciona uma opção automaticamente, não muda o cliente/logos, não pesquisa documentação e não gera o comparativo sem a revisão normal do formulário.
 
 Os campos continuam editáveis. Reembolso é obrigatório e começa vazio, mesmo ao importar durante uma edição. Operadora, família tarifária e benefícios não são inferidos da companhia comercial, da letra de reserva ou da ausência de um ícone.
 
@@ -19,7 +19,7 @@ Os campos continuam editáveis. Reembolso é obrigatório e começa vazio, mesmo
 
 ## Datas, valores e incertezas
 
-- Ano é confirmado pelo consultor. Dia/mês são lidos da coluna DATA; o prazo da tarifa é ignorado como data do voo. Há aviso se o ano informado divergir do dia da semana do print.
+- O ano usa a próxima ocorrência do dia/mês a partir de hoje em Brasília, limitado ao ano atual ou seguinte. Dia/mês são lidos da coluna DATA; o prazo da tarifa é ignorado como data do voo. Há aviso se o data calculada divergir do dia da semana do print.
 - Chegada em outra data, incluindo mudança de mês/ano, mantém sua data explícita. Marca ilegível é sinalizada para conferência; o formulário conserva o cálculo habitual com fusos quando os dados forem suficientes.
 - `8.35` na coluna de duração significa 8h 35m, não 8,35 horas. Duração consistente com o cálculo do formulário permanece automática; uma duração diferente lida no print fica editável para revisão.
 - A letra de reserva vira detalhe, como Classe Z; BUSINESS vira Executiva, FIRST vira Primeira Classe. Não determina marca/família tarifária.
@@ -36,3 +36,6 @@ Tesseract.js 7.0.0, core 7.0.0 e modelo inglês `best_int` do pacote de dados 1.
 A CSP autoriza worker somente da própria origem e compilação WebAssembly com `wasm-unsafe-eval`; não libera `unsafe-eval`, scripts externos, frames ou formulários de envio. `connect-src` inclui a própria origem para buscar o modelo e mantém os domínios AVP já usados. O cache persistente do motor está desativado com `cacheMethod: none`.
 
 Publicar sempre `main` → `/docs`, com todos os arquivos de vendor e manifesto. Os exemplos enviados pelo usuário e os resultados de teste não fazem parte do repositório público. A extensão e o repositório pessoal não são alterados.
+
+
+Atualização 0.2.1: removido o campo de ano. Datas sem ano usam a próxima ocorrência a partir da data atual em Brasília (ano atual ou seguinte), mantendo a sequência dos trechos e a virada de ano na chegada. Datas continuam editáveis no formulário.

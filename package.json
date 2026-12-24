@@ -1,6 +1,6 @@
 {
   "name": "maringa-finder-web",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Comparativo manual de cotações aéreas, com processamento local no navegador.",
   "engines": {

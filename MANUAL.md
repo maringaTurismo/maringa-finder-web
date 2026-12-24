@@ -19,7 +19,7 @@ Campos ausentes ou inválidos ficam com borda vermelha e mensagem. Não existe v
 
 1. Abra **Preencher por imagem do Sabre**, abaixo da seleção de cliente.
 2. Selecione o print ou clique na área de colagem e pressione Ctrl+V. Use a tabela completa, com cabeçalho e valores legíveis.
-3. Informe o **ano do primeiro trecho**. O prazo da tarifa não representa a data da viagem.
+3. Confira as datas calculadas a partir de hoje: neste ano ou no próximo. O prazo da tarifa não representa a data da viagem.
 4. Confira os trechos e valores reconhecidos. O print original pode ser aberto na própria revisão.
 5. Clique em **Preencher campos desta opção**. Se o formulário já tiver dados, marque a confirmação de substituição. As opções adicionadas e o cliente continuam preservados.
 6. Revise os campos preenchidos e complete operadora, família tarifária, bagagens e **reembolso obrigatório**. Essas condições não são inferidas de informações ausentes na imagem.
@@ -56,3 +56,6 @@ Em Visualizar Comparativo, confira todas as opções. Os comandos ficam no final
 - Copiar imagem: copia o quadro completo como PNG. Cole com Ctrl+V no editor ou e-mail que aceite imagens. Mantenha a aba ativa e permita o acesso à área de transferência se solicitado.
 
 PDF e imagem são gerados no navegador. Recarregar ou fechar a página apaga o preenchimento da aba; exporte antes de sair.
+
+
+Atualização 0.2.1: removido o campo de ano. Datas sem ano usam a próxima ocorrência a partir da data atual em Brasília (ano atual ou seguinte), mantendo a sequência dos trechos e a virada de ano na chegada. Datas continuam editáveis no formulário.
