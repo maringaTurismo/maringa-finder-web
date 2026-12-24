@@ -62,3 +62,11 @@ test('Sabre: somente ida, tabela incompleta e layout estranho',()=>{
   const g=fixture();g.tabela[0]=Array(13).fill('X');assert.throws(()=>interpretar(g),/cabeçalho/);
   assert.throws(()=>interpretar({tabela:[],textoValores:''}),/identificar/);
 });
+
+test('Sabre: O/Q/0 em nome completo preservam aeroporto único, sem adivinhar sigla/cidade',()=>{
+ for(const texto of ['SAQ PAULO - GUARULHOS','SA0 PAULO - GUARULHOS','SAO PAULQ - GUARULHQS']){
+  const f=fixture();f.tabela[2][6]=texto;assert.equal(interpretar(f).trechos[1].destinoNome,'GRU - São Paulo');
+ }
+ const f=fixture();f.tabela[2][6]='SAQ';assert.notEqual(interpretar(f).trechos[1].destinoNome,'GRU - São Paulo');
+ f.tabela[2][6]='SAQ PAULO';assert.equal(interpretar(f).trechos[1].destinoNome,'');
+});
