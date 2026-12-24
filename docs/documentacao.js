@@ -54,7 +54,7 @@ window.DocumentacaoFinder = (() => {
     if (slug && identificacao) {
       let origem;
       try { origem = new URL(identificacao, base); } catch (_) { throw new Error('A identificação da página AVP é inválida.'); }
-      if (!['http:','https:'].includes(origem.protocol) || origem.hostname.replace(/^www\./,'') !== 'avpdocumentacao.com.br' || origem.pathname.replace(/\/$/,'') !== '/destinos/pais/' + slug)
+      if (!['http:','https:'].includes(origem.protocol) || origem.hostname.replace(/^www\./,'') !== 'avpdocumentacao.com.br' || (origem.pathname.replace(/\/$/,'') !== '/destinos/pais/' + slug && !(origem.pathname.replace(/\/$/,'') === '/destinos' && [...doc.querySelectorAll('form[action]')].some(f => {try{return new URL(f.getAttribute('action'),base).pathname.replace(/\/$/,'') === '/destinos/pais/'+slug;}catch{return false;}}))))
         throw new Error('Esta página não corresponde ao país selecionado. Escolha o HTML correto da AVP.');
     }
     const negocios = doc.querySelector('#negocios .answer');
@@ -92,7 +92,7 @@ window.DocumentacaoFinder = (() => {
   async function consultar(slug) {
     if (cache.has(slug)) return cache.get(slug);
     const requisicao = (async () => {
-      const resposta = await fetch(base + slug + '/', {credentials: 'omit', signal: AbortSignal.timeout(15000)});
+      const resposta = await fetch('https://maringa-finder-avp.leonardi-maringa.workers.dev/avp?pais=' + encodeURIComponent(slug), {credentials: 'omit', signal: AbortSignal.timeout(15000)});
       if (!resposta.ok) throw new Error('A AVP não respondeu à consulta automática.');
       return extrair(await resposta.text(), slug);
     })();
