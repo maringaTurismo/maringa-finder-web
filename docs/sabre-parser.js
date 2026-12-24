@@ -19,6 +19,13 @@ window.SabreParser = (() => {
   function aeroporto(texto, catalogo) {
     const c = chave(texto), codigo = /^[A-Z]{3}$/.test(c) ? c : (aliasesAeroporto[c] || aliasesAeroporto[c.replace(/0/g,'O')]);
     if (codigo && catalogo.aeroporto(codigo) !== codigo) return catalogo.aeroporto(codigo);
+    // Corrige apenas nomes completos conhecidos, com correspondência única.
+    // Siglas isoladas e nomes de cidades sem aeroporto não são corrigidos.
+    if(c.length>=8){
+      const normalizarOcr=valor=>valor.replace(/[Q0]/g,'O');
+      const destinos=[...new Set(Object.entries(aliasesAeroporto).filter(([nome])=>normalizarOcr(nome)===normalizarOcr(c)).map(([,iata])=>iata))];
+      if(destinos.length===1)return catalogo.aeroporto(destinos[0]);
+    }
     const termos = limpar(texto).split(/[^A-Z0-9]+/).filter(t => t.length >= 4 && !['INTERNACIONAL','INTERNATIONAL','AIRPORT','AEROPORTO','INTL'].includes(t));
     const candidatos = new Map();
     for (const termo of termos) for (const item of catalogo.sugerir('aeroporto', termo)) candidatos.set(item.valor, item);
