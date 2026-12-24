@@ -391,6 +391,27 @@ function montarPrevia() {
   DocumentacaoFinder.visualizar();editor.hidden=true;previa.hidden=false;
   previa.scrollIntoView({behavior:'smooth',block:'start'});
 }
+$('#pesquisar-fontes').addEventListener('click',()=>{
+ erro.textContent='';
+ try{
+  const trechos=trechosRascunho().map((t,i)=>({...t,dataFormatada:$('#itinerario').children[i].querySelector('[data-campo="dataFormatada"]').value}));
+  let invalido=false;
+  for(const input of $('#itinerario').querySelectorAll('[data-campo="origemNome"],[data-campo="destinoNome"],[data-campo="dataFormatada"]')){
+   if(campoValido(input))input.removeAttribute('aria-invalid');else{marcarInvalido(input);invalido=true;}
+  }
+  if(invalido||!trechos.length)throw Error('Preencha origem, destino e data de todos os trechos para pesquisar outras fontes.');
+  const urls=FontesExternas.urls(trechos);
+  let aviso=$('#links-fontes-externas');
+  if(!aviso){aviso=document.createElement('div');aviso.id='links-fontes-externas';aviso.setAttribute('role','status');$('#pesquisar-fontes').closest('.actions').after(aviso);}
+  aviso.replaceChildren();let bloqueadas=0;
+  for(const fonte of urls){
+   const aba=window.open('about:blank','_blank');
+   if(aba){aba.opener=null;aba.location.replace(fonte.url);}else bloqueadas++;
+   const link=document.createElement('a');link.href=fonte.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=fonte.nome;link.style.marginRight='16px';aviso.append(link);
+  }
+  if(bloqueadas)aviso.prepend(document.createTextNode('O navegador bloqueou algumas abas. Permita pop-ups para este site ou use os links: '));
+ }catch(e){erro.textContent=e.message;}
+});
 $('#adicionar-fonte').addEventListener('click',()=>{adicionarFonte().querySelector('input').focus();alterado=true;});
 $('#adicionar-trecho').addEventListener('click',()=>{novoTrechoManual();alterado=true;});
 $('#titulo-opcao').addEventListener('input',()=>alterado=true);

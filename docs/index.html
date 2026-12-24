@@ -2,20 +2,21 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="application-name" content="Maringá Finder Web"><meta name="application-version" content="0.2.3">
+<meta name="application-name" content="Maringá Finder Web"><meta name="application-version" content="0.2.4">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://maringa-finder-avp.leonardi-maringa.workers.dev https://www.avpdocumentacao.com.br https://avpdocumentacao.com.br; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Comparativo de cotações | Maringá Finder</title>
-<link rel="stylesheet" href="comparativo.css?v=0.2.3">
-<script src="documentacao.js?v=0.2.3" defer></script>
-<script src="cambio.js?v=0.2.3" defer></script>
-<script src="duracao.js?v=0.2.3" defer></script>
-<script src="catalogo.js?v=0.2.3" defer></script>
-<script src="marcas.js?v=0.2.3" defer></script>
-<script src="sabre-ocr.js?v=0.2.3" defer></script>
-<script src="sabre-parser.js?v=0.2.3" defer></script>
-<script src="comparativo.js?v=0.2.3" defer></script>
-<script src="sabre-importacao.js?v=0.2.3" defer></script>
+<link rel="stylesheet" href="comparativo.css?v=0.2.4">
+<script src="documentacao.js?v=0.2.4" defer></script>
+<script src="cambio.js?v=0.2.4" defer></script>
+<script src="duracao.js?v=0.2.4" defer></script>
+<script src="catalogo.js?v=0.2.4" defer></script>
+<script src="marcas.js?v=0.2.4" defer></script>
+<script src="sabre-ocr.js?v=0.2.4" defer></script>
+<script src="sabre-parser.js?v=0.2.4" defer></script>
+<script src="fontes-externas.js?v=0.2.4" defer></script>
+<script src="comparativo.js?v=0.2.4" defer></script>
+<script src="sabre-importacao.js?v=0.2.4" defer></script>
 </head>
 <body class="modo-manual"><main>
 <header><div id="marcas-previa" class="marcas" hidden></div><strong>Maringá Finder</strong><h1>Comparativo de cotações</h1></header><noscript><p>Ative o JavaScript do navegador para preencher e gerar o comparativo.</p></noscript>
@@ -53,7 +54,7 @@
 <div class="actions"><button type="button" id="adicionar-trecho">Adicionar trecho</button></div>
 <p id="ajuda-valores">Valor total da viagem por passageiro em BRL. USD é calculado automaticamente.</p>
 <div id="fontes"></div>
-<div class="actions"><button type="button" id="adicionar-fonte">Adicionar fonte</button></div>
+<div class="actions"><button type="button" id="pesquisar-fontes">Pesquisar outras Fontes</button><button type="button" id="adicionar-fonte">Adicionar fonte</button></div>
 <div class="familia-beneficios familia-beneficios-editor"><label id="familia-manual-editor">Família tarifária<input id="familia-manual" placeholder="Ex. LIGHT"></label><div id="beneficios-editor" class="beneficios"></div></div>
 <label class="observacoes-opcao-editor">Regra Tarifária - Observações<textarea id="observacoes-opcao" rows="4" placeholder="Campo opcional. Informe regras de bagagem, alterações, reembolso ou assento para esta opção."></textarea></label>
 <div class="actions acoes-rascunho"><button type="button" id="adicionar-opcao">Adicionar opção</button><button type="button" id="salvar-edicao" hidden>Salvar alterações</button><button type="button" id="cancelar-edicao" hidden>Cancelar edição</button></div>
