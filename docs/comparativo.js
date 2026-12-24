@@ -405,7 +405,7 @@ $('#pesquisar-documentacao').addEventListener('click',async()=>{
     for(const input of $('#itinerario').querySelectorAll('[data-campo="origemNome"],[data-campo="destinoNome"]')){
       if(campoValido(input)||(!atuais.length&&opcoes.length))input.removeAttribute('aria-invalid');else marcarInvalido(input);
     }
-    if((!atuais.length&&!opcoes.length)||atuais.some(t=>!t.origem||!t.destino))
+    if((!atuais.length&&!opcoes.length)||atuais.every(t=>!t.origem&&!t.destino))
       throw Error('Informe a sigla do aeroporto no início da origem e do destino antes de pesquisar a documentação.');
     await DocumentacaoFinder.preparar([...opcoes.flatMap(o=>o.trechos),...atuais],true);
   }catch(e){erro.textContent=e.message;}

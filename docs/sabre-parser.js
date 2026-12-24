@@ -17,7 +17,7 @@ window.SabreParser = (() => {
     UNITED:'UA',UNITEDAIRLINES:'UA',AIRFRANCE:'AF',TAP:'TP',TAPAIRPORTUGAL:'TP',TAPPORTUGAL:'TP',
     LUFTHANSA:'LH',EMIRATES:'EK',QATARAIRWAYS:'QR',COPAAIRLINES:'CM',AVIANCA:'AV',BRITISHAIRWAYS:'BA'};
   function aeroporto(texto, catalogo) {
-    const c = chave(texto), codigo = /^[A-Z]{3}$/.test(c) ? c : aliasesAeroporto[c];
+    const c = chave(texto), codigo = /^[A-Z]{3}$/.test(c) ? c : (aliasesAeroporto[c] || aliasesAeroporto[c.replace(/0/g,'O')]);
     if (codigo && catalogo.aeroporto(codigo) !== codigo) return catalogo.aeroporto(codigo);
     const termos = limpar(texto).split(/[^A-Z0-9]+/).filter(t => t.length >= 4 && !['INTERNACIONAL','INTERNATIONAL','AIRPORT','AEROPORTO','INTL'].includes(t));
     const candidatos = new Map();

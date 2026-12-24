@@ -44,7 +44,7 @@
       if(id!==leitura)return;
       bruto=resultado;
       urlImagem=URL.createObjectURL(file);buscar('sabre-previa-imagem').src=urlImagem;
-      resumo();if(interpretado)status.textContent=`Leitura concluída: ${interpretado.trechos.length} trecho(s). Confira as datas e os dados abaixo.`;
+      resumo();if(interpretado){emLeitura(false);aplicar.click();if(!erro.textContent){revisao.hidden=true;document.getElementById('rascunho').scrollIntoView({behavior:'smooth',block:'start'});}}
     }catch(e){if(id===leitura){erro.textContent=e.message||'Não foi possível ler a imagem. Tente um print mais nítido ou preencha manualmente.';status.textContent='';}}
     finally{if(id===leitura)emLeitura(false);}
   }
